@@ -4,10 +4,13 @@ import Link from "next/link";
 import { 
   Code2, 
   Palette, 
+  PenTool,
   Smartphone, 
   Target, 
   ShoppingCart, 
   Cloud,
+  Webhook,
+  Wrench,
   ArrowRight,
   CheckCircle2,
   LucideIcon
@@ -27,10 +30,13 @@ export const metadata: Metadata = {
 const iconMap: Record<string, LucideIcon> = {
   Code2,
   Palette,
+  PenTool,
   Smartphone,
   Target,
   ShoppingCart,
   Cloud,
+  Webhook,
+  Wrench,
 };
 
 export default function ServicesPage() {

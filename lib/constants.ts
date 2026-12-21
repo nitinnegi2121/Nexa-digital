@@ -12,156 +12,172 @@ export const SERVICES: Service[] = [
   {
     id: "web-development",
     title: "Web Development",
-    description: "Custom web applications built with modern technologies for scalability and performance.",
+    description:
+      "Custom web applications built with modern technologies for scalability and performance.",
     icon: "Code2",
     features: [
       "Full-stack development",
-      "Progressive Web Apps",
-      "API integration",
-      "Performance optimization"
-    ]
+      "Progressive web apps",
+      "Performance optimization",
+    ],
   },
   {
     id: "ui-ux-design",
     title: "UI/UX Design",
-    description: "User-centered design that creates intuitive and engaging digital experiences.",
-    icon: "Palette",
+    description:
+      "User-centered design that creates intuitive and engaging digital experiences.",
+    icon: "PenTool",
     features: [
       "User research & testing",
       "Wireframing & prototyping",
       "Design systems",
-      "Responsive design"
-    ]
+    ],
   },
   {
-    id: "mobile-apps",
-    title: "Mobile Apps",
-    description: "Native and cross-platform mobile applications for iOS and Android.",
-    icon: "Smartphone",
+    id: "api-integration",
+    title: "API Integration",
+    description:
+      "Seamless integration and development of secure, scalable APIs for your business needs.",
+    icon: "Webhook",
     features: [
-      "iOS & Android development",
-      "React Native solutions",
-      "App store optimization",
-      "Maintenance & support"
-    ]
-  },
-  {
-    id: "digital-strategy",
-    title: "Digital Strategy",
-    description: "Comprehensive strategies to transform your digital presence and achieve business goals.",
-    icon: "Target",
-    features: [
-      "Market analysis",
-      "Growth strategies",
-      "Brand positioning",
-      "Analytics & reporting"
-    ]
+      "Custom API development",
+      "Third-party integrations",
+      "Secure & well-documented APIs",
+    ],
   },
   {
     id: "ecommerce",
     title: "E-Commerce",
-    description: "End-to-end e-commerce solutions that drive sales and enhance customer experience.",
+    description:
+      "End-to-end e-commerce solutions that drive sales and enhance customer experience.",
     icon: "ShoppingCart",
     features: [
       "Custom online stores",
       "Payment integration",
       "Inventory management",
-      "Conversion optimization"
-    ]
+    ],
   },
   {
-    id: "cloud-solutions",
-    title: "Cloud Solutions",
-    description: "Scalable cloud infrastructure and migration services for modern businesses.",
-    icon: "Cloud",
+    id: "digital-strategy",
+    title: "Digital Strategy",
+    description:
+      "Comprehensive strategies to transform your digital presence and achieve business goals.",
+    icon: "Target",
     features: [
-      "Cloud migration",
-      "Infrastructure setup",
-      "DevOps automation",
-      "Security & compliance"
-    ]
-  }
+      "Market analysis",
+      "Growth strategies",
+      "Brand positioning",
+    ],
+  },
+  {
+    id: "website-maintenance",
+    title: "Website Maintenance",
+    description:
+      "Reliable, ongoing support to keep your website secure, updated and running smoothly.",
+    icon: "Wrench",
+    features: [
+      "Regular updates",
+      "Security & bug fixes",
+      "Performance monitoring",
+    ],
+  },
 ];
 
 export const DEMO_PROJECTS: Project[] = [
   {
-    id: "demo-fintech-app",
-    title: "FinFlow - Demo Fintech Platform",
-    description: "A concept design for a modern financial management platform with real-time analytics. (Demo project for portfolio purposes)",
-    category: "Web App",
-    image: "/projects/fintech.jpg",
-    tags: ["React", "Node.js", "PostgreSQL", "TypeScript"]
+    id: "voxscript-ai",
+    title: "VoxScript AI",
+    description:
+      "Real-time multilingual transcription platform with speech-to-text, history and user management.",
+    category: "AI Platform",
+    image: "/projects/voxscript.jpg",
+    tags: ["Next.js", "FastAPI", "MongoDB", "WebSocket"],
   },
   {
-    id: "demo-ecommerce",
-    title: "StyleHub - Demo E-Commerce",
-    description: "Concept design for a fashion e-commerce platform with AR try-on features. (Fictional project)",
+    id: "stylehub-concept",
+    title: "StyleHub Concept",
+    description:
+      "Modern e-commerce platform with product catalog, cart and secure payment integration.",
     category: "E-Commerce",
-    image: "/projects/ecommerce.jpg",
-    tags: ["Next.js", "Stripe", "Tailwind CSS", "MongoDB"]
+    image: "/projects/stylehub-model.png",
+    tags: ["Next.js", "Stripe", "Tailwind CSS"],
   },
   {
-    id: "demo-health-app",
-    title: "WellTrack - Demo Health App",
-    description: "Mobile app concept for personal health tracking and wellness. (Portfolio demonstration)",
+    id: "welltrack-concept",
+    title: "WellTrack Concept",
+    description:
+      "Personal health tracking app for habits, workouts and wellness goals.",
     category: "Mobile App",
-    image: "/projects/health.jpg",
-    tags: ["React Native", "Firebase", "Redux", "iOS/Android"]
+    image: "/projects/welltrack.jpg",
+    tags: ["React Native", "Firebase", "Redux"],
   },
   {
     id: "demo-saas-platform",
     title: "TaskFlow - Demo SaaS Platform",
-    description: "Concept design for a project management and collaboration tool. (Demo showcase)",
+    description:
+      "Concept design for a project management and collaboration tool. (Demo showcase)",
     category: "SaaS",
     image: "/projects/saas.jpg",
-    tags: ["Vue.js", "Python", "Docker", "AWS"]
+    tags: ["Vue.js", "Python", "Docker", "AWS"],
   },
   {
     id: "demo-real-estate",
     title: "PropVision - Demo Real Estate",
-    description: "Virtual property showcase platform concept with 3D tours. (Concept project)",
+    description:
+      "Virtual property showcase platform concept with 3D tours. (Concept project)",
     category: "Web App",
     image: "/projects/realestate.jpg",
-    tags: ["Three.js", "React", "GraphQL", "Mapbox"]
+    tags: ["Three.js", "React", "GraphQL", "Mapbox"],
   },
   {
     id: "demo-education",
     title: "LearnSpace - Demo Learning Platform",
-    description: "E-learning platform concept with interactive courses. (Portfolio example)",
+    description:
+      "E-learning platform concept with interactive courses. (Portfolio example)",
     category: "EdTech",
     image: "/projects/education.jpg",
-    tags: ["Next.js", "WebRTC", "Socket.io", "PostgreSQL"]
-  }
+    tags: ["Next.js", "WebRTC", "Socket.io", "PostgreSQL"],
+  },
 ];
 
 export const COMPANY_STATS: Stat[] = [
   { label: "Projects Completed", value: "50+" },
   { label: "Happy Clients", value: "30+" },
   { label: "Years of Quality", value: "5+" },
-  { label: "Team Members", value: "10+" }
+  { label: "Team Members", value: "10+" },
 ];
 
 export const WHY_CHOOSE_US = [
   {
-    title: "Expert Team",
-    description: "Seasoned professionals with deep expertise in modern technologies and best practices."
+    icon: "Users",
+    title: "Expertise",
+    description:
+      "Strong technical knowledge across modern web technologies.",
   },
   {
+    icon: "Zap",
     title: "Agile Approach",
-    description: "Flexible development process that adapts to your needs and delivers value quickly."
+    description:
+      "Flexible and iterative process for faster delivery.",
   },
   {
+    icon: "ShieldCheck",
     title: "Quality Focus",
-    description: "Rigorous testing and quality assurance to ensure robust, bug-free solutions."
+    description:
+      "Rigorous testing and clean, maintainable code.",
   },
   {
-    title: "Long-term Partnership",
-    description: "Ongoing support and maintenance to help your digital products evolve and grow."
-  }
+    icon: "Handshake",
+    title: "Long-term Support",
+    description:
+      "Ongoing support and maintenance for your digital products.",
+  },
 ];
 
 export const COMPANY_INFO = {
   name: "NEXA DIGITAL",
-  tagline: "Digital Experiences That Drive Growth",
-  email: "hello@nexadigital.com"
+  tagline: "Digital experiences that drive growth",
+  email: "hello@nexadigital.com",
+  phone: "+91 98765 43210",
+  location: "Bengaluru, India",
 };

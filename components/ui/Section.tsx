@@ -26,9 +26,9 @@ const Section: React.FC<SectionProps> = ({
   noPadding = false
 }) => {
   const backgrounds = {
-    default: "bg-[var(--background)]",
-    elevated: "bg-[var(--surface)]",
-    gradient: "bg-gradient-to-b from-[var(--surface)] to-[var(--background)]"
+    default: "bg-[#070510]",
+    elevated: "bg-[#0B0816]",
+    gradient: "bg-gradient-to-b from-[#0B0816] via-[#090714] to-[#070510]"
   };
   
   const paddingClasses = noPadding ? "" : "py-16 sm:py-20 lg:py-24";

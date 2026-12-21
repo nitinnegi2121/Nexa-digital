@@ -1,89 +1,128 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Award, Users, Lightbulb, Heart } from "lucide-react";
-import { Section, Button } from "@/components/ui";
+import {
+  CheckCircle2,
+  Heart,
+  Lightbulb,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { Section } from "@/components/ui";
+
+const values = [
+  {
+    icon: Trophy,
+    title: "Excellence",
+    description:
+      "Delivering high-quality solutions that exceed expectations.",
+  },
+  {
+    icon: Users,
+    title: "Collaboration",
+    description:
+      "Working closely with clients for shared success.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Innovation",
+    description:
+      "Using modern technologies and creative ideas to solve problems.",
+  },
+  {
+    icon: Heart,
+    title: "Passion",
+    description:
+      "A genuine passion for building impactful digital products.",
+  },
+];
+
+const highlights = [
+  "Client-focused approach",
+  "Modern tech stack",
+  "Clean and maintainable code",
+];
 
 const AboutSection: React.FC = () => {
-  const values = [
-    {
-      icon: Award,
-      title: "Excellence",
-      description: "We strive for excellence in every project, delivering quality that exceeds expectations.",
-    },
-    {
-      icon: Users,
-      title: "Collaboration",
-      description: "We work closely with our clients as partners to achieve shared success.",
-    },
-    {
-      icon: Lightbulb,
-      title: "Innovation",
-      description: "We embrace cutting-edge technologies and creative solutions to stay ahead.",
-    },
-    {
-      icon: Heart,
-      title: "Passion",
-      description: "We're passionate about creating digital experiences that make a difference.",
-    },
-  ];
-
   return (
-    <Section background="elevated">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* Left Column - Text Content */}
+    <Section
+      id="about"
+      noPadding
+      className="relative py-16 sm:py-20 lg:py-24 overflow-hidden"
+      background="elevated"
+    >
+      {/* Subtle left ambient violet light */}
+      <div
+        className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[420px] h-[340px] rounded-full opacity-15 blur-[110px]"
+        style={{ background: "radial-gradient(circle, #9333EA 0%, transparent 70%)" }}
+      />
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          className="lg:col-span-5"
+          initial={{ opacity: 0, x: -18 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            Building <span className="gradient-text">Digital Excellence</span>
+          <div className="section-pill mb-4">About Us</div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.15] mb-4">
+            Building{" "}
+            <span className="gradient-text">Digital Excellence</span>
           </h2>
-          <p className="text-lg text-[var(--foreground-muted)] mb-6">
-            NEXA DIGITAL is a full-service digital agency dedicated to transforming 
-            businesses through innovative technology and creative design. Our team brings 
-            together expertise in web development, design, and digital strategy to deliver 
-            solutions that drive real business growth.
+          <p className="text-[14.5px] text-[#A1A1B5] leading-[1.68] mb-5">
+            NEXA DIGITAL is a digital studio focused on building modern,
+            user-friendly and high-performance digital solutions. We combine
+            technology, design and strategy to help businesses grow online.
           </p>
-          <p className="text-lg text-[var(--foreground-muted)] mb-8">
-            We believe in building strong partnerships with our clients, understanding 
-            their unique challenges, and crafting tailored solutions that deliver measurable 
-            results. From startups to growing businesses, we help companies achieve their 
-            digital transformation goals.
-          </p>
-          <Link href="/about">
-            <Button variant="outline" size="lg">
-              Learn More About Us
-            </Button>
-          </Link>
+          <ul className="space-y-2.5">
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-2.5 text-[14px] text-[#E4E4F0]"
+              >
+                <CheckCircle2
+                  size={16}
+                  className="text-[#A855F7] shrink-0 fill-[#A855F7]/20"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
-        {/* Right Column - Values Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {/* Right Column - 2×2 Values Grid */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {values.map((value, index) => {
             const Icon = value.icon;
             return (
               <motion.div
-                key={index}
-                className="p-6 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent-purple)] transition-all duration-300"
-                initial={{ opacity: 0, y: 20 }}
+                key={value.title}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+                className="glass-card rounded-xl p-5 flex items-start gap-4 group"
               >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center mb-4">
-                  <Icon size={24} className="text-white" aria-hidden="true" />
+                <div className="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#A855F7]/30 flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#8B5CF6]/25">
+                  <Icon
+                    size={20}
+                    className="text-[#C084FC]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
                 </div>
-                <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-[var(--foreground-muted)]">
-                  {value.description}
-                </p>
+                <div>
+                  <h3 className="text-[16px] font-semibold text-white mb-1">
+                    {value.title}
+                  </h3>
+                  <p className="text-[12.5px] text-[#9E9EB5] leading-[1.55]">
+                    {value.description}
+                  </p>
+                </div>
               </motion.div>
             );
           })}

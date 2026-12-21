@@ -3,281 +3,355 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, TrendingUp, Zap, Users, Activity, BarChart3 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Code2,
+  Filter,
+  Layers,
+  Monitor,
+  Play,
+  RotateCw,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Zap,
+} from "lucide-react";
 import { Section } from "@/components/ui";
 import { COMPANY_INFO } from "@/lib/constants";
 
-/**
- * Premium Hero Section
- * Refined 52/48 two-column layout with enhanced dashboard
- * Professional typography and spacing
- */
+const chartBars = [
+  { day: "Mon", height: 42 },
+  { day: "Tue", height: 64 },
+  { day: "Wed", height: 78 },
+  { day: "Thu", height: 62 },
+  { day: "Fri", height: 82 },
+  { day: "Sat", height: 56 },
+  { day: "Sun", height: 96 },
+];
+
+const featureHighlights = [
+  {
+    icon: Code2,
+    title: "Modern Web Development",
+    subtitle: "Scalable & secure solutions",
+  },
+  {
+    icon: Monitor,
+    title: "Responsive Design",
+    subtitle: "Works on all devices",
+  },
+  {
+    icon: Layers,
+    title: "Full-Stack Solutions",
+    subtitle: "End-to-end development",
+  },
+  {
+    icon: Zap,
+    title: "Performance Focused",
+    subtitle: "Fast, reliable & optimized",
+  },
+];
+
 const HeroSection: React.FC = () => {
   return (
-    <Section className="relative overflow-hidden" background="default">
-      {/* Subtle background effects */}
-      <div className="absolute inset-0 radial-gradient-purple pointer-events-none opacity-25" />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--accent-primary)]/5 rounded-full blur-[120px] pointer-events-none" />
-      
-      {/* Hero Content with refined spacing */}
-      <div className="relative z-10 pt-16 sm:pt-20 lg:pt-16 pb-12 sm:pb-14 lg:pb-14">
-        {/* Balanced Grid: 52% / 48% */}
-        <div className="grid grid-cols-1 lg:grid-cols-[52%_48%] gap-12 lg:gap-14 items-center">
-          
-          {/* Left Column - Content (52%) */}
+    <Section
+      noPadding
+      className="relative overflow-hidden pt-12 pb-10 sm:pt-16 lg:pt-20 lg:pb-12"
+      background="default"
+    >
+      {/* Atmospheric ambient purple glow */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/4 w-[560px] h-[560px] rounded-full opacity-25 blur-[130px]"
+        style={{ background: "radial-gradient(circle, #7C3AED 0%, transparent 70%)" }}
+      />
+      <div
+        className="pointer-events-none absolute top-10 -right-24 w-[620px] h-[620px] rounded-full opacity-35 blur-[140px]"
+        style={{ background: "radial-gradient(circle, #9333EA 0%, transparent 68%)" }}
+      />
+
+      <div className="relative z-10">
+        {/* Main 2-column Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-6"
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55 }}
           >
-            {/* Refined Welcome Badge */}
-            <motion.div 
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--accent-primary)]/15 mb-6"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-              <Sparkles size={13} className="text-[var(--accent-primary)]" />
-              <span className="text-[13px] font-medium text-[var(--foreground-muted)]">
+            {/* Welcome Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] mb-6">
+              <Sparkles size={13} className="text-[#C084FC]" aria-hidden="true" />
+              <span className="text-[12.5px] font-medium text-[#E4E4F0]">
                 Welcome to {COMPANY_INFO.name}
               </span>
-            </motion.div>
+            </div>
 
-            {/* Two-Line Headline - 64-68px Desktop */}
-            <h1 
-              className="font-bold mb-6 tracking-tight"
-              style={{
-                fontSize: 'clamp(2.5rem, 5.5vw, 4.25rem)',
-                lineHeight: '1.1',
-                letterSpacing: '-0.02em'
-              }}
+            {/* Headline */}
+            <h1
+              className="font-bold text-white tracking-[-0.03em] leading-[1.07] mb-5"
+              style={{ fontSize: "clamp(2.5rem, 5vw, 3.85rem)" }}
             >
-              <span className="block text-[var(--foreground)]">
-                Digital Experiences
-              </span>
-              <span className="block text-[var(--foreground)]">
-                That Drive <span className="gradient-text">Growth</span>
-              </span>
+              Digital Experiences
+              <br />
+              That Drive{" "}
+              <span className="gradient-text">Growth</span>
             </h1>
 
-            {/* Supporting Description */}
-            <p className="text-[18px] text-[var(--foreground-muted)] mb-8 leading-[1.6] max-w-[590px]">
-              We create innovative digital solutions that transform businesses. 
-              From web development to strategic design, we bring your vision to life 
-              with precision and creativity.
+            {/* Description */}
+            <p className="text-[15.5px] sm:text-[16.5px] text-[#A8A8BE] leading-[1.65] max-w-[500px] mb-8">
+              We create innovative digital solutions that transform businesses.
+              From web development to strategic design, we bring your vision to
+              life with precision and creativity.
             </p>
 
-            {/* CTA Buttons - Beautiful Modern Design */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link 
+            {/* Buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
                 href="/contact"
-                className="inline-flex items-center justify-center h-[54px] px-8 rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#7C3AED] to-[#6D28D9] text-white text-[15px] font-bold shadow-xl shadow-purple-500/40 hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-[1.02] active:scale-100 transition-all duration-300 ease-out group w-full sm:w-auto"
+                className="btn-purple inline-flex items-center justify-center gap-2.5 h-[48px] px-7 rounded-lg text-[14.5px] font-semibold group"
               >
                 Start Your Project
-                <ArrowRight 
-                  size={20} 
-                  className="ml-2.5 group-hover:translate-x-1 transition-transform duration-300" 
+                <ArrowRight
+                  size={17}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
                 />
               </Link>
-              <Link 
+              <Link
                 href="/work"
-                className="inline-flex items-center justify-center h-[54px] px-8 rounded-full bg-white/5 backdrop-blur-sm border-2 border-white/10 text-white text-[15px] font-bold hover:bg-white/10 hover:border-[#8B5CF6]/50 hover:scale-[1.02] active:scale-100 transition-all duration-300 ease-out w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 h-[48px] px-6 rounded-lg bg-white/[0.03] border border-white/25 text-white text-[14.5px] font-medium hover:bg-white/[0.08] hover:border-[#A855F7]/60 transition-all duration-200"
               >
+                <span className="w-5 h-5 rounded-full border border-white/60 flex items-center justify-center">
+                  <Play size={10} className="fill-white text-white ml-0.5" />
+                </span>
                 View Our Work
               </Link>
             </div>
           </motion.div>
 
-          {/* Right Column - Enhanced Dashboard (48%) */}
+          {/* Right Column - Glowing Analytics Overview Mockup */}
           <motion.div
-            className="relative hidden lg:block"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-6 relative flex justify-center lg:justify-end"
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.15 }}
           >
-            {/* Soft purple ambient glow */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-primary)]/12 via-transparent to-transparent rounded-2xl blur-3xl" />
-            
-            {/* Single Coherent Dashboard */}
+            {/* Organic glowing purple ribbon / aura behind card */}
+            <svg
+              viewBox="0 0 560 400"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-8 -inset-y-10 w-[118%] h-[125%] opacity-90"
+            >
+              <defs>
+                <linearGradient id="blobGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#A855F7" stopOpacity="0.65" />
+                  <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#4C1D95" stopOpacity="0.1" />
+                </linearGradient>
+                <filter id="blobBlur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="24" />
+                </filter>
+              </defs>
+              <path
+                d="M110 70C170 20 390 15 470 95C540 165 520 295 430 330C330 368 180 370 90 320C20 280 30 135 110 70Z"
+                fill="url(#blobGrad)"
+                filter="url(#blobBlur)"
+              />
+              {/* Crisp curved purple swoosh on left & right edge like reference */}
+              <path
+                d="M25 265C20 215 65 185 115 215L90 325C55 315 28 295 25 265Z"
+                fill="#8B5CF6"
+                fillOpacity="0.55"
+              />
+              <path
+                d="M460 110C510 135 535 190 505 245L455 215L460 110Z"
+                fill="#A855F7"
+                fillOpacity="0.35"
+                filter="url(#blobBlur)"
+              />
+            </svg>
+
+            {/* Browser Dashboard Card */}
             <motion.div
-              className="relative rounded-xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden shadow-2xl"
-              animate={{ y: [0, -8, 0] }}
+              className="relative w-full max-w-[540px] rounded-2xl bg-[#100D1C]/95 border border-white/[0.14] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),0_0_50px_-15px_rgba(147,51,234,0.45)] overflow-hidden backdrop-blur-xl"
+              animate={{ y: [0, -6, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              {/* Browser-style Top Bar */}
-              <div className="h-10 bg-[var(--surface-elevated)] border-b border-[var(--border)] flex items-center px-4 gap-3">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/70" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/70" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/70" />
+              {/* Subtle top highlight */}
+              <div className="h-px w-full bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+
+              {/* Browser Top Bar */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-[#141024]/90">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 text-[#8F8FA8]">
+                    <ArrowLeft size={13} />
+                    <RotateCw size={12} />
+                  </div>
+                  <span className="text-[13px] font-semibold text-white">
+                    Analytics Overview
+                  </span>
                 </div>
-                <div className="flex-1 text-sm font-medium text-[var(--foreground)]">
-                  Analytics Overview
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/[0.1] text-[11px] text-[#CFCFE2]">
+                  <span>Last 7 Days</span>
+                  <ChevronDown size={12} />
                 </div>
               </div>
 
-              {/* Dashboard Content */}
-              <div className="p-5 space-y-4 bg-[var(--background)]">
-                
-                {/* Dashboard Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="h-2.5 w-24 bg-[var(--accent-primary)]/25 rounded" />
-                      <div className="px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/15 border border-[var(--accent-primary)]/20">
-                        <div className="h-1.5 w-8 bg-[var(--accent-primary)]/40 rounded" />
+              {/* Body */}
+              <div className="p-4 sm:p-5 space-y-4">
+                {/* 3 KPI Cards */}
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {/* Revenue */}
+                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-7 h-7 rounded-full bg-emerald-500/90 flex items-center justify-center shrink-0">
+                        <TrendingUp size={13} className="text-white" />
                       </div>
+                      <span className="text-[11px] text-[#A8A8BE] truncate">Revenue</span>
                     </div>
-                    <div className="h-2 w-32 bg-[var(--border)] rounded" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-1">
+                      <span className="text-[13px] sm:text-[14.5px] font-bold text-white tracking-tight">
+                        ₹4,28,000
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-400">
+                        +12.5%
+                      </span>
+                    </div>
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent-primary)] to-[var(--accent-primary-dark)] flex items-center justify-center">
-                    <Activity size={14} className="text-white" />
+
+                  {/* Visitors */}
+                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#A855F7] to-[#7C3AED] flex items-center justify-center shrink-0">
+                        <Users size={13} className="text-white" />
+                      </div>
+                      <span className="text-[11px] text-[#A8A8BE] truncate">Visitors</span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-1">
+                      <span className="text-[13px] sm:text-[14.5px] font-bold text-white tracking-tight">
+                        12,840
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-400">
+                        +18.2%
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Conversions */}
+                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0">
+                        <Filter size={12} className="text-white" />
+                      </div>
+                      <span className="text-[11px] text-[#A8A8BE] truncate">Conversions</span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-1">
+                      <span className="text-[13px] sm:text-[14.5px] font-bold text-white tracking-tight">
+                        3.6%
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-400">
+                        +0.8%
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Three Distinct Metric Cards */}
-                <div className="grid grid-cols-3 gap-2.5">
-                  {[
-                    { icon: TrendingUp, color: 'from-emerald-500 to-green-600', label: 'Revenue', value: '$24.5k', trend: '+12%' },
-                    { icon: Users, color: 'from-blue-500 to-cyan-600', label: 'Visitors', value: '8,429', trend: '+18%' },
-                    { icon: Zap, color: 'from-[var(--accent-primary)] to-[var(--accent-primary-dark)]', label: 'Conversions', value: '234', trend: '+8%' }
-                  ].map((item, i) => (
-                    <div 
-                      key={i} 
-                      className="bg-[var(--surface)] rounded-lg p-3 border border-[var(--border)]"
-                    >
-                      <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center mb-2.5`}>
-                        <item.icon size={14} className="text-white" />
+                {/* Weekly Activity Bar Chart */}
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5 sm:p-4">
+                  <div className="text-[12.5px] font-semibold text-white mb-3">
+                    Weekly Activity
+                  </div>
+                  <div className="flex gap-2.5">
+                    {/* Y-axis */}
+                    <div className="flex flex-col justify-between text-[9.5px] text-[#7D7D96] pb-5 pr-1 select-none">
+                      <span>8k</span>
+                      <span>6k</span>
+                      <span>4k</span>
+                      <span>2k</span>
+                      <span>0</span>
+                    </div>
+
+                    {/* Chart Grid + Bars */}
+                    <div className="flex-1 flex flex-col">
+                      <div className="relative h-[112px] flex items-end justify-between gap-2 sm:gap-3 border-b border-white/[0.08] pb-0">
+                        {/* Horizontal grid lines */}
+                        {[0, 25, 50, 75].map((pct) => (
+                          <div
+                            key={pct}
+                            className="pointer-events-none absolute inset-x-0 border-t border-white/[0.05]"
+                            style={{ top: `${pct}%` }}
+                          />
+                        ))}
+                        {chartBars.map((bar, i) => (
+                          <div key={bar.day} className="relative z-10 flex-1 h-full flex items-end">
+                            <motion.div
+                              className="w-full rounded-t-[4px] bg-gradient-to-t from-[#6D28D9] via-[#9333EA] to-[#C084FC] shadow-[0_0_16px_-2px_rgba(168,85,247,0.45)]"
+                              initial={{ height: 0 }}
+                              animate={{ height: `${bar.height}%` }}
+                              transition={{
+                                duration: 0.75,
+                                delay: 0.35 + i * 0.06,
+                                ease: "easeOut",
+                              }}
+                            />
+                          </div>
+                        ))}
                       </div>
-                      <div className="text-[10px] font-medium text-[var(--foreground-muted)] mb-1">
-                        {item.label}
-                      </div>
-                      <div className="flex items-baseline gap-1.5">
-                        <div className="text-sm font-bold text-[var(--foreground)]">
-                          {item.value}
-                        </div>
-                        <div className="text-[9px] font-semibold text-emerald-500">
-                          {item.trend}
-                        </div>
+                      <div className="flex justify-between gap-2 sm:gap-3 mt-2">
+                        {chartBars.map((bar) => (
+                          <span
+                            key={bar.day}
+                            className="flex-1 text-center text-[9.5px] text-[#9A9AB2]"
+                          >
+                            {bar.day}
+                          </span>
+                        ))}
                       </div>
                     </div>
-                  ))}
-                </div>
-
-                {/* Analytics Chart with realistic header */}
-                <div className="bg-[var(--surface)] rounded-lg p-3.5 border border-[var(--border)]">
-                  <div className="flex items-center justify-between mb-3.5">
-                    <div className="flex items-center gap-2">
-                      <BarChart3 size={13} className="text-[var(--accent-primary)]" />
-                      <div className="text-xs font-semibold text-[var(--foreground)]">Weekly Activity</div>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <div className="h-2 w-10 bg-[var(--accent-primary)]/30 rounded-full" />
-                      <div className="h-2 w-8 bg-[var(--border)] rounded-full" />
-                    </div>
-                  </div>
-                  <div className="flex items-end justify-between gap-1 h-28">
-                    {[42, 68, 48, 82, 58, 94, 72, 65, 88].map((height, i) => (
-                      <motion.div
-                        key={i}
-                        className="flex-1 bg-gradient-to-t from-[var(--accent-primary)] to-[var(--accent-primary-light)] rounded-t-[2px]"
-                        initial={{ height: 0 }}
-                        animate={{ height: `${height}%` }}
-                        transition={{ 
-                          duration: 0.8, 
-                          delay: 0.6 + i * 0.08, 
-                          ease: "easeOut" 
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <div className="flex justify-between mt-2.5 px-0.5">
-                    {['M', 'T', 'W', 'T', 'F', 'S', 'S', 'M', 'T'].map((day, i) => (
-                      <div key={i} className="text-[9px] text-[var(--foreground-muted)]/50 font-medium">
-                        {day}
-                      </div>
-                    ))}
                   </div>
                 </div>
-
-                {/* Activity Indicators Row */}
-                <div className="flex items-center gap-2 pt-0.5">
-                  <div className="flex-1 h-7 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center px-2.5 gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-                    <div className="text-[10px] font-medium text-[var(--foreground-muted)]">Live</div>
-                  </div>
-                  <div className="flex-1 h-7 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center px-2.5 gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
-                    <div className="text-[10px] font-medium text-[var(--foreground-muted)]">Active</div>
-                  </div>
-                </div>
-
               </div>
             </motion.div>
           </motion.div>
-
-          {/* Mobile Visual */}
-          <motion.div
-            className="lg:hidden relative w-full"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <div className="relative rounded-xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-              <div className="h-8 bg-[var(--surface-elevated)] border-b border-[var(--border)] flex items-center px-3">
-                <div className="flex gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-[var(--error)]/70" />
-                  <div className="w-2 h-2 rounded-full bg-[var(--warning)]/70" />
-                  <div className="w-2 h-2 rounded-full bg-[var(--success)]/70" />
-                </div>
-              </div>
-              <div className="p-4 space-y-4 bg-[var(--background)]">
-                <div className="grid grid-cols-3 gap-2.5">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-16 rounded-lg bg-[var(--surface)] border border-[var(--border)] p-2">
-                      <div className="w-6 h-6 rounded bg-[var(--accent-primary)]/20 mb-1.5" />
-                      <div className="h-1.5 bg-[var(--border)] rounded w-8" />
-                    </div>
-                  ))}
-                </div>
-                <div className="h-32 rounded-lg bg-[var(--surface)] border border-[var(--border)] p-3">
-                  <div className="flex items-end gap-1 h-20">
-                    {[50, 70, 55, 85, 65, 90].map((height, i) => (
-                      <div 
-                        key={i} 
-                        className="flex-1 bg-gradient-to-t from-[var(--accent-primary)] to-[var(--accent-primary-light)] rounded-t-sm"
-                        style={{ height: `${height}%` }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
         </div>
 
-        {/* Feature Highlights Strip - Properly Spaced */}
+        {/* Bottom Feature Strip */}
         <motion.div
-          className="mt-16 sm:mt-20 lg:mt-20 pt-6 border-t border-[var(--border)]"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-14 lg:mt-16 pt-6 border-t border-white/[0.08]"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.55, delay: 0.3 }}
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 py-5">
-            {[
-              "Modern Web Development",
-              "Responsive Design",
-              "Full-Stack Solutions",
-              "Performance Focused"
-            ].map((feature, index) => (
-              <div key={index} className="text-center lg:text-left">
-                <p className="text-[14px] font-medium text-[var(--foreground)]">
-                  {feature}
-                </p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0">
+            {featureHighlights.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`flex items-center gap-3.5 ${
+                    idx !== 0 ? "lg:pl-7 lg:border-l lg:border-white/[0.1]" : ""
+                  } ${idx !== featureHighlights.length - 1 ? "lg:pr-6" : ""}`}
+                >
+                  <Icon
+                    size={24}
+                    strokeWidth={1.7}
+                    className="text-[#A855F7] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[13.5px] font-semibold text-white leading-tight">
+                      {item.title}
+                    </p>
+                    <p className="text-[12px] text-[#8E8EA6] mt-0.5">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       </div>

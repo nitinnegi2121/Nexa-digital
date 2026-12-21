@@ -2,72 +2,72 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import {
+  Handshake,
+  LucideIcon,
+  ShieldCheck,
+  Users,
+  Zap,
+} from "lucide-react";
 import { Section } from "@/components/ui";
 import { WHY_CHOOSE_US } from "@/lib/constants";
 
+const iconMap: Record<string, LucideIcon> = {
+  Users,
+  Zap,
+  ShieldCheck,
+  Handshake,
+};
+
 const WhyChooseUsSection: React.FC = () => {
   return (
-    <Section background="gradient">
-      <motion.div 
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 20 }}
+    <Section
+      noPadding
+      className="relative py-16 sm:py-20 lg:py-24 overflow-hidden"
+      background="default"
+    >
+      {/* Header */}
+      <motion.div
+        className="text-center max-w-2xl mx-auto mb-12"
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45 }}
       >
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+        <div className="section-pill mb-4">Why Work With Us</div>
+        <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight mb-2.5">
           Why Choose <span className="gradient-text">NEXA DIGITAL</span>
         </h2>
-        <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
-          We combine expertise, innovation, and dedication to deliver exceptional results
+        <p className="text-[15px] text-[#A1A1B5]">
+          A reliable partner for your digital growth.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {WHY_CHOOSE_US.map((item, index) => (
-          <motion.div
-            key={index}
-            className="flex gap-4 p-6 rounded-xl bg-[var(--surface)]/50 border border-[var(--border)] hover:border-[var(--accent-purple)]/50 transition-colors duration-300"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <div className="flex-shrink-0">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center">
-                <CheckCircle2 size={24} className="text-white" aria-hidden="true" />
+      {/* 4-Column Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {WHY_CHOOSE_US.map((item, index) => {
+          const Icon = iconMap[item.icon || "Users"] || Users;
+          return (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.07 }}
+              className="glass-card rounded-xl p-6 group"
+            >
+              <div className="mb-4 text-[#C084FC] group-hover:scale-105 transition-transform origin-left inline-block">
+                <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
               </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-[var(--foreground)] mb-2">
+              <h3 className="text-[17px] font-semibold text-white mb-2">
                 {item.title}
               </h3>
-              <p className="text-[var(--foreground-muted)]">
+              <p className="text-[13px] text-[#9E9EB5] leading-[1.6]">
                 {item.description}
               </p>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Key Highlights */}
-      <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
-        {[
-          { label: "Modern Stack", value: "Latest" },
-          { label: "Clean Code", value: "Quality" },
-          { label: "Responsive", value: "Mobile First" },
-          { label: "Support", value: "Ongoing" },
-        ].map((metric, index) => (
-          <div key={index} className="text-center">
-            <div className="text-xl lg:text-2xl font-bold text-[var(--accent-purple)] mb-1">
-              {metric.value}
-            </div>
-            <div className="text-sm text-[var(--foreground-muted)]">
-              {metric.label}
-            </div>
-          </div>
-        ))}
+            </motion.div>
+          );
+        })}
       </div>
     </Section>
   );

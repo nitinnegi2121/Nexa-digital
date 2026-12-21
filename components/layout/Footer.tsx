@@ -1,53 +1,60 @@
 import React from "react";
 import Link from "next/link";
+import { Mail, Phone, MapPin, Github, Linkedin, Twitter, Youtube } from "lucide-react";
 import { NAV_LINKS, COMPANY_INFO } from "@/lib/constants";
 import Container from "@/components/ui/Container";
-import { Mail, Share2, Link2, Code, Image } from "lucide-react";
+import Logo from "@/components/ui/Logo";
 
 const Footer: React.FC = () => {
   const currentYear = 2024;
 
+  const socials = [
+    { label: "GitHub", href: "https://github.com", icon: Github },
+    { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
+    { label: "Twitter", href: "https://twitter.com", icon: Twitter },
+    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
+  ];
+
   return (
-    <footer className="bg-[var(--surface)] border-t border-[var(--border)]">
+    <footer className="relative bg-[#070510] border-t border-white/[0.08]">
       <Container>
-        <div className="py-12 lg:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            {/* Company Info */}
-            <div className="lg:col-span-2">
-              <Link
-                href="/"
-                className="text-2xl font-bold gradient-text inline-block mb-4"
-              >
-                {COMPANY_INFO.name}
+        <div className="py-12 lg:py-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+            {/* Brand Column */}
+            <div className="md:col-span-5">
+              <Link href="/" className="inline-block mb-4" aria-label="NEXA DIGITAL Home">
+                <Logo size="sm" />
               </Link>
-              <p className="text-[var(--foreground-muted)] mb-6 max-w-md">
-                {COMPANY_INFO.tagline}. We create innovative digital solutions 
-                for modern businesses.
+              <p className="text-[13.5px] leading-relaxed text-[#A1A1B5] max-w-xs mb-6">
+                {COMPANY_INFO.tagline}. We create innovative digital solutions for modern businesses.
               </p>
-              <div className="space-y-3 text-sm text-[var(--foreground-muted)]">
-                <div className="flex items-start gap-3">
-                  <Mail size={18} className="text-[var(--accent-purple)] mt-0.5 flex-shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-3">
+                {socials.map(({ label, href, icon: Icon }) => (
                   <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="hover:text-[var(--accent-purple)] transition-colors"
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-[#D4D4E4] hover:text-white hover:bg-[#8B5CF6]/25 hover:border-[#A855F7]/50 transition-all duration-200"
                   >
-                    {COMPANY_INFO.email}
+                    <Icon size={15} />
                   </a>
-                </div>
+                ))}
               </div>
             </div>
 
             {/* Quick Links */}
-            <div>
-              <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">
+            <div className="md:col-span-3 md:col-start-6">
+              <h3 className="text-[14px] font-semibold text-white mb-4">
                 Quick Links
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[var(--foreground-muted)] hover:text-[var(--accent-purple)] transition-colors text-sm"
+                      className="text-[13.5px] text-[#A1A1B5] hover:text-[#C084FC] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -56,41 +63,42 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Social & Legal */}
-            <div>
-              <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">
-                Follow Our Work
+            {/* Contact Us */}
+            <div className="md:col-span-4">
+              <h3 className="text-[14px] font-semibold text-white mb-4">
+                Contact Us
               </h3>
-              <p className="text-sm text-[var(--foreground-muted)] mb-6">
-                Stay updated with our latest projects and insights
-              </p>
-              <div className="space-y-2">
-                <Link
-                  href="/privacy"
-                  className="block text-sm text-[var(--foreground-muted)] hover:text-[var(--accent-purple)] transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  className="block text-sm text-[var(--foreground-muted)] hover:text-[var(--accent-purple)] transition-colors"
-                >
-                  Terms of Service
-                </Link>
-              </div>
+              <ul className="space-y-3 text-[13.5px] text-[#A1A1B5]">
+                <li>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="inline-flex items-center gap-3 hover:text-white transition-colors"
+                  >
+                    <Mail size={15} className="text-[#C084FC] shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-3 hover:text-white transition-colors"
+                  >
+                    <Phone size={15} className="text-[#C084FC] shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.phone}</span>
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-3">
+                  <MapPin size={15} className="text-[#C084FC] shrink-0" aria-hidden="true" />
+                  <span>{COMPANY_INFO.location}</span>
+                </li>
+              </ul>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-12 pt-8 border-t border-[var(--border)]">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[var(--foreground-muted)]">
-              <p>
-                © {currentYear} {COMPANY_INFO.name}. All rights reserved.
-              </p>
-              <p className="text-xs">
-                Built with Next.js, TypeScript, and Tailwind CSS
-              </p>
-            </div>
+          <div className="mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row justify-between items-center gap-3 text-[12.5px] text-[#8E8EA6]">
+            <p>© {currentYear} {COMPANY_INFO.name}. All rights reserved.</p>
+            <p>Built with Next.js, TypeScript and Tailwind CSS.</p>
           </div>
         </div>
       </Container>
