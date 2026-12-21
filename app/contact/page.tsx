@@ -38,12 +38,12 @@ export default function ContactPage() {
     try {
       // Simulate form submission (replace with actual API call)
       await new Promise((resolve) => setTimeout(resolve, 1500));
-      
+
       console.log("Form data:", data);
-      
+
       setSubmitStatus("success");
       reset();
-      
+
       // Reset success message after 5 seconds
       setTimeout(() => setSubmitStatus("idle"), 5000);
     } catch (error) {
@@ -63,7 +63,7 @@ export default function ContactPage() {
             Let's Build Something <span className="gradient-text">Amazing</span>
           </h1>
           <p className="text-lg sm:text-xl text-[var(--foreground-muted)]">
-            Have a project in mind? We'd love to hear from you. Send us a message 
+            Have a project in mind? We'd love to hear from you. Send us a message
             and we'll respond as soon as possible.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function ContactPage() {
                 Get in Touch
               </h2>
               <p className="text-[var(--foreground-muted)] mb-8">
-                Whether you have a question, a project idea, or just want to say hello, 
+                Whether you have a question, a project idea, or just want to say hello,
                 we're here to help.
               </p>
             </div>
@@ -130,7 +130,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <Input
                     label="Name"
-                    placeholder="John Doe"
+                    placeholder="Your name"
                     {...register("name")}
                     error={errors.name?.message}
                     disabled={isSubmitting}
@@ -139,7 +139,7 @@ export default function ContactPage() {
                   <Input
                     label="Email"
                     type="email"
-                    placeholder="john@example.com"
+                    placeholder="mail@example.com"
                     {...register("email")}
                     error={errors.email?.message}
                     disabled={isSubmitting}

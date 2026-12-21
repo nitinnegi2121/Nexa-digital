@@ -9,10 +9,10 @@ const Footer: React.FC = () => {
   const currentYear = 2024;
 
   const socials = [
-    { label: "GitHub", href: "https://github.com", icon: Github },
-    { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
-    { label: "Twitter", href: "https://twitter.com", icon: Twitter },
-    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
+    { label: "GitHub", href: "https://github.com/nitinnegi2121", icon: Github },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/nitin-singh122/", icon: Linkedin },
+    { label: "Twitter", href: "https://x.com/NitinSingh21650", icon: Twitter },
+    { label: "YouTube", href: "https://www.youtube.com/@nh-2123", icon: Youtube },
   ];
 
   return (

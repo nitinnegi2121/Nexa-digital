@@ -177,7 +177,7 @@ export const WHY_CHOOSE_US = [
 export const COMPANY_INFO = {
   name: "NEXA DIGITAL",
   tagline: "Digital experiences that drive growth",
-  email: "hello@nexadigital.com",
-  phone: "+91 98765 43210",
+  email: "nitinnegi71741@gmail.com",
+  phone: "+919354155749",
   location: "Bengaluru, India",
 };
