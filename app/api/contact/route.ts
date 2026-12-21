@@ -1,51 +1,18 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { COMPANY_INFO } from "@/lib/constants";
-
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "Name must be at least 2 characters.")
-    .max(100, "Name must be under 100 characters."),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address.")
-    .max(160, "Email address is too long."),
-  company: z
-    .string()
-    .trim()
-    .max(100, "Company name must be under 100 characters.")
-    .optional()
-    .or(z.literal("")),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Message must be at least 10 characters.")
-    .max(2000, "Message must be under 2000 characters."),
-  website: z.string().max(200).optional().or(z.literal("")),
-});
+import { contactFormSchema } from "@/lib/validation/contact";
+import {
+  buildInquiryNotificationEmail,
+  buildClientAcknowledgementEmail,
+} from "@/lib/email/templates";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const DUPLICATE_WINDOW_MS = 2 * 60 * 1000;
+const RESEND_TIMEOUT_MS = 10_000;
 
 const ipSubmissions = new Map<string, number[]>();
 const recentFingerprints = new Map<string, number>();
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function sanitizeHeaderValue(value: string): string {
-  return value.replace(/[\r\n]+/g, " ").trim();
-}
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -70,6 +37,28 @@ function pruneIpSubmissions(now: number) {
   }
 }
 
+async function sendViaResend(
+  apiKey: string,
+  payload: Record<string, unknown>
+): Promise<Response> {
+  return fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
+  });
+}
+
+function isTimeoutError(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    (error.name === "TimeoutError" || error.name === "AbortError")
+  );
+}
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -81,7 +70,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const parsed = contactSchema.safeParse(body);
+  const parsed = contactFormSchema.safeParse(body);
   if (!parsed.success) {
     const fieldErrors = parsed.error.flatten().fieldErrors;
     return NextResponse.json(
@@ -137,6 +126,11 @@ export async function POST(request: Request) {
     process.env.CONTACT_FROM_EMAIL?.trim() ||
     "NEXA DIGITAL <onboarding@resend.dev>";
 
+  // Client auto-acknowledgement is strictly OFF by default until a verified
+  // custom sending domain is configured in Resend.
+  const enableClientAck =
+    process.env.ENABLE_CLIENT_ACK?.trim().toLowerCase() === "true";
+
   if (!resendApiKey || !toEmail) {
     return NextResponse.json(
       {
@@ -147,49 +141,22 @@ export async function POST(request: Request) {
     );
   }
 
-  const safeSubjectName = sanitizeHeaderValue(name);
-  const safeSubjectCompany = company ? sanitizeHeaderValue(company) : "";
-  const subject = `New Inquiry from ${safeSubjectName}${
-    safeSubjectCompany ? ` (${safeSubjectCompany})` : ""
-  }`;
-
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeCompany = company ? escapeHtml(company) : "Not provided";
-  const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
+  const notification = buildInquiryNotificationEmail({
+    name,
+    email,
+    company: company || undefined,
+    message,
+    submittedAt: new Date(now),
+  });
 
   try {
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject,
-        text: [
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Company: ${company || "Not provided"}`,
-          "",
-          "Message:",
-          message,
-        ].join("\n"),
-        html: `
-          <div style="font-family: Inter, Arial, sans-serif; line-height: 1.6; color: #18181b;">
-            <h2 style="margin-bottom: 12px;">New Project Inquiry — NEXA DIGITAL</h2>
-            <p><strong>Name:</strong> ${safeName}</p>
-            <p><strong>Email:</strong> ${safeEmail}</p>
-            <p><strong>Company:</strong> ${safeCompany}</p>
-            <hr style="border: 0; border-top: 1px solid #e4e4e7; margin: 16px 0;" />
-            <p><strong>Message:</strong></p>
-            <p>${safeMessage}</p>
-          </div>
-        `,
-      }),
+    const emailResponse = await sendViaResend(resendApiKey, {
+      from: fromEmail,
+      to: [toEmail],
+      reply_to: email,
+      subject: notification.subject,
+      text: notification.text,
+      html: notification.html,
     });
 
     if (!emailResponse.ok) {
@@ -207,11 +174,46 @@ export async function POST(request: Request) {
     ipSubmissions.set(ip, history);
     recentFingerprints.set(fingerprint, now);
 
+    // Optional client acknowledgement (disabled by default; fails gracefully)
+    if (enableClientAck) {
+      try {
+        const ack = buildClientAcknowledgementEmail({ name });
+        const ackResponse = await sendViaResend(resendApiKey, {
+          from: fromEmail,
+          to: [email],
+          reply_to: toEmail,
+          subject: ack.subject,
+          text: ack.text,
+          html: ack.html,
+        });
+        if (!ackResponse.ok) {
+          const ackError = await ackResponse.text();
+          console.warn(
+            "Client acknowledgement email failed:",
+            ackResponse.status,
+            ackError
+          );
+        }
+      } catch (ackError) {
+        console.warn("Client acknowledgement email error:", ackError);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: "Your inquiry has been sent. We will reply to your email soon.",
     });
   } catch (error) {
+    if (isTimeoutError(error)) {
+      console.error("Contact API timeout after", RESEND_TIMEOUT_MS, "ms");
+      return NextResponse.json(
+        {
+          error: `The email service timed out. Please try again shortly or email us directly at ${COMPANY_INFO.email}.`,
+        },
+        { status: 504 }
+      );
+    }
+
     console.error("Contact API submission error:", error);
     return NextResponse.json(
       {
