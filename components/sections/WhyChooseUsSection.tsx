@@ -39,7 +39,7 @@ const WhyChooseUsSection: React.FC = () => {
           Why Choose <span className="gradient-text">NEXA DIGITAL</span>
         </h2>
         <p className="text-[15px] text-[#A1A1B5]">
-          A reliable partner for your digital growth.
+          A practical development partner focused on clarity, quality, and honest execution.
         </p>
       </motion.div>
 

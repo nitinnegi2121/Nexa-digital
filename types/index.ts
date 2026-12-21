@@ -13,12 +13,17 @@ export interface Service {
 
 export interface Project {
   id: string;
+  slug?: string;
   title: string;
   description: string;
   category: string;
-  image: string;
+  status: "live" | "concept";
+  image?: string;
   tags: string[];
   link?: string;
+  githubUrl?: string;
+  caseStudyUrl?: string;
+  highlights?: string[];
 }
 
 export interface ContactFormData {
@@ -26,22 +31,10 @@ export interface ContactFormData {
   email: string;
   company?: string;
   message: string;
+  website?: string;
 }
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  bio: string;
-  image: string;
-  social?: {
-    linkedin?: string;
-    twitter?: string;
-    github?: string;
-  };
-}
-
-export interface Stat {
-  label: string;
-  value: string;
+export interface StudioPillar {
+  title: string;
+  description: string;
 }

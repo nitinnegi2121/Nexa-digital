@@ -34,23 +34,23 @@ const chartBars = [
 const featureHighlights = [
   {
     icon: Code2,
-    title: "Modern Web Development",
-    subtitle: "Scalable & secure solutions",
+    title: "Business Websites",
+    subtitle: "Clear, fast & SEO-ready",
   },
   {
     icon: Monitor,
-    title: "Responsive Design",
-    subtitle: "Works on all devices",
+    title: "Responsive Landing Pages",
+    subtitle: "Built for mobile & desktop",
   },
   {
     icon: Layers,
-    title: "Full-Stack Solutions",
-    subtitle: "End-to-end development",
+    title: "Custom Web Apps",
+    subtitle: "Next.js, FastAPI & MongoDB",
   },
   {
     icon: Zap,
-    title: "Performance Focused",
-    subtitle: "Fast, reliable & optimized",
+    title: "API & Maintenance",
+    subtitle: "Integrations & ongoing care",
   },
 ];
 
@@ -102,9 +102,9 @@ const HeroSection: React.FC = () => {
 
             {/* Description */}
             <p className="text-[15.5px] sm:text-[16.5px] text-[#A8A8BE] leading-[1.65] max-w-[500px] mb-8">
-              We create innovative digital solutions that transform businesses.
-              From web development to strategic design, we bring your vision to
-              life with precision and creativity.
+              A focused digital development studio building business websites,
+              conversion-ready landing pages, and custom full-stack web
+              applications with clean, maintainable code.
             </p>
 
             {/* Buttons */}
@@ -192,6 +192,9 @@ const HeroSection: React.FC = () => {
                   </div>
                   <span className="text-[13px] font-semibold text-white">
                     Analytics Overview
+                  </span>
+                  <span className="text-[9.5px] font-medium px-1.5 py-0.5 rounded bg-white/[0.06] text-[#9E9EB5] border border-white/[0.08]">
+                    UI Preview
                   </span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/[0.1] text-[11px] text-[#CFCFE2]">

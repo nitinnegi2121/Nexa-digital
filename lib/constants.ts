@@ -1,4 +1,7 @@
-import { NavLink, Service, Project, Stat } from "@/types";
+import { NavLink, Service, Project, StudioPillar } from "@/types";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://nexa-digital-orpin.vercel.app";
 
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
@@ -10,174 +13,204 @@ export const NAV_LINKS: NavLink[] = [
 
 export const SERVICES: Service[] = [
   {
-    id: "web-development",
-    title: "Web Development",
+    id: "business-websites",
+    title: "Business Website Development",
     description:
-      "Custom web applications built with modern technologies for scalability and performance.",
+      "Fast, responsive business websites structured for clarity, credibility, and clear customer inquiries.",
+    icon: "Globe",
+    features: [
+      "Responsive multi-page architecture",
+      "SEO-friendly structure and metadata",
+      "Accessible, maintainable codebase",
+    ],
+  },
+  {
+    id: "landing-pages",
+    title: "Landing Page Development",
+    description:
+      "Focused marketing and product landing pages built around clear value propositions and conversion paths.",
+    icon: "LayoutTemplate",
+    features: [
+      "Conversion-focused page hierarchy",
+      "Mobile-first responsive layouts",
+      "Fast loading with optimized assets",
+    ],
+  },
+  {
+    id: "custom-web-apps",
+    title: "Custom Web Application Development",
+    description:
+      "Full-stack web applications with authentication, databases, real-time features, and clean dashboards.",
     icon: "Code2",
     features: [
-      "Full-stack development",
-      "Progressive web apps",
-      "Performance optimization",
+      "Next.js, React & TypeScript frontends",
+      "FastAPI & REST backend APIs",
+      "JWT authentication & MongoDB data layers",
     ],
   },
   {
-    id: "ui-ux-design",
-    title: "UI/UX Design",
+    id: "api-payment-integrations",
+    title: "API & Payment Integrations",
     description:
-      "User-centered design that creates intuitive and engaging digital experiences.",
-    icon: "PenTool",
-    features: [
-      "User research & testing",
-      "Wireframing & prototyping",
-      "Design systems",
-    ],
-  },
-  {
-    id: "api-integration",
-    title: "API Integration",
-    description:
-      "Seamless integration and development of secure, scalable APIs for your business needs.",
+      "Reliable integration of third-party APIs, webhooks, authentication services, and online payment flows.",
     icon: "Webhook",
     features: [
-      "Custom API development",
-      "Third-party integrations",
-      "Secure & well-documented APIs",
-    ],
-  },
-  {
-    id: "ecommerce",
-    title: "E-Commerce",
-    description:
-      "End-to-end e-commerce solutions that drive sales and enhance customer experience.",
-    icon: "ShoppingCart",
-    features: [
-      "Custom online stores",
-      "Payment integration",
-      "Inventory management",
-    ],
-  },
-  {
-    id: "digital-strategy",
-    title: "Digital Strategy",
-    description:
-      "Comprehensive strategies to transform your digital presence and achieve business goals.",
-    icon: "Target",
-    features: [
-      "Market analysis",
-      "Growth strategies",
-      "Brand positioning",
+      "Custom REST API integration",
+      "Payment gateway & webhook setup",
+      "Validation & error handling",
     ],
   },
   {
     id: "website-maintenance",
     title: "Website Maintenance",
     description:
-      "Reliable, ongoing support to keep your website secure, updated and running smoothly.",
+      "Ongoing updates, bug fixes, dependency maintenance, and performance checks to keep your site dependable.",
     icon: "Wrench",
     features: [
-      "Regular updates",
-      "Security & bug fixes",
-      "Performance monitoring",
+      "Content & UI updates",
+      "Bug fixes & security patching",
+      "Performance & SEO checkups",
     ],
   },
 ];
 
-export const DEMO_PROJECTS: Project[] = [
+export const VOXSCRIPT_CASE_STUDY = {
+  id: "voxscript-ai",
+  slug: "voxscript-ai",
+  title: "VoxScript AI",
+  tagline: "Real-time AI speech-to-text transcription web application",
+  status: "live" as const,
+  liveUrl: "https://voxscript-ai-sandy.vercel.app/",
+  githubUrl: "https://github.com/nitinnegi2121/voxscript-ai",
+  overview:
+    "VoxScript AI is a live full-stack transcription platform designed to turn spoken audio into structured text through a clean web interface. Built with a decoupled Next.js frontend and FastAPI backend, it combines Whisper-powered transcription with WebSocket communication, JWT authentication, and persistent transcript storage in MongoDB.",
+  challenge:
+    "Transcription workflows often feel sluggish when users have to upload files, refresh pages manually, or lose past transcripts. The goal was to build a cohesive full-stack application that handles authentication, real-time updates, and transcript management in one streamlined workspace.",
+  solution:
+    "We paired a responsive Next.js frontend with a Python FastAPI service running Whisper for speech recognition. WebSockets enable live status and transcript streaming, JWT secures authenticated user sessions, and MongoDB stores user records and transcription history reliably.",
+  features: [
+    "Speech-to-text transcription powered by Whisper",
+    "Real-time communication using WebSockets",
+    "JWT-based user authentication and protected routes",
+    "Persistent transcription history stored in MongoDB",
+    "Decoupled Next.js frontend and FastAPI backend architecture",
+    "Responsive dark interface designed for focused reading and review",
+  ],
+  stackGroups: [
+    {
+      category: "Frontend",
+      items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    },
+    {
+      category: "Backend & API",
+      items: ["FastAPI", "Python", "REST APIs", "WebSockets"],
+    },
+    {
+      category: "AI & Speech",
+      items: ["Whisper"],
+    },
+    {
+      category: "Auth & Database",
+      items: ["JWT", "MongoDB"],
+    },
+  ],
+  tags: ["Next.js", "FastAPI", "MongoDB", "Whisper", "JWT", "WebSockets"],
+};
+
+export const PROJECTS: Project[] = [
   {
     id: "voxscript-ai",
+    slug: "voxscript-ai",
     title: "VoxScript AI",
     description:
-      "Real-time multilingual transcription platform with speech-to-text, history and user management.",
-    category: "AI Platform",
-    image: "/projects/voxscript.jpg",
-    tags: ["Next.js", "FastAPI", "MongoDB", "WebSocket"],
+      "Live full-stack speech-to-text transcription platform built with Next.js, FastAPI, MongoDB, Whisper, JWT authentication, and WebSockets.",
+    category: "Web App",
+    status: "live",
+    tags: ["Next.js", "FastAPI", "MongoDB", "Whisper", "JWT", "WebSockets"],
+    link: "https://voxscript-ai-sandy.vercel.app/",
+    githubUrl: "https://github.com/nitinnegi2121/voxscript-ai",
+    caseStudyUrl: "/work/voxscript-ai",
   },
   {
     id: "stylehub-concept",
     title: "StyleHub Concept",
     description:
-      "Modern e-commerce platform with product catalog, cart and secure payment integration.",
-    category: "E-Commerce",
-    image: "/projects/stylehub-model.png",
-    tags: ["Next.js", "Stripe", "Tailwind CSS"],
+      "Fictional e-commerce storefront UI concept exploring clean product hierarchy, responsive layout, and checkout flow design.",
+    category: "Concept",
+    status: "concept",
+    tags: ["Concept UI", "Next.js", "Tailwind CSS"],
   },
   {
     id: "welltrack-concept",
     title: "WellTrack Concept",
     description:
-      "Personal health tracking app for habits, workouts and wellness goals.",
-    category: "Mobile App",
-    image: "/projects/welltrack.jpg",
-    tags: ["React Native", "Firebase", "Redux"],
+      "Fictional wellness dashboard UI concept demonstrating mobile-first cards, habit tracking layouts, and calm visual hierarchy.",
+    category: "Concept",
+    status: "concept",
+    tags: ["Concept UI", "Responsive Design", "Dashboard"],
   },
   {
-    id: "demo-saas-platform",
-    title: "TaskFlow - Demo SaaS Platform",
+    id: "taskflow-concept",
+    title: "TaskFlow Concept",
     description:
-      "Concept design for a project management and collaboration tool. (Demo showcase)",
-    category: "SaaS",
-    image: "/projects/saas.jpg",
-    tags: ["Vue.js", "Python", "Docker", "AWS"],
-  },
-  {
-    id: "demo-real-estate",
-    title: "PropVision - Demo Real Estate",
-    description:
-      "Virtual property showcase platform concept with 3D tours. (Concept project)",
-    category: "Web App",
-    image: "/projects/realestate.jpg",
-    tags: ["Three.js", "React", "GraphQL", "Mapbox"],
-  },
-  {
-    id: "demo-education",
-    title: "LearnSpace - Demo Learning Platform",
-    description:
-      "E-learning platform concept with interactive courses. (Portfolio example)",
-    category: "EdTech",
-    image: "/projects/education.jpg",
-    tags: ["Next.js", "WebRTC", "Socket.io", "PostgreSQL"],
+      "Fictional SaaS workspace concept showing project board navigation, task prioritization, and team collaboration views.",
+    category: "Concept",
+    status: "concept",
+    tags: ["Concept UI", "Web App", "UI/UX"],
   },
 ];
 
-export const COMPANY_STATS: Stat[] = [
-  { label: "Projects Completed", value: "50+" },
-  { label: "Happy Clients", value: "30+" },
-  { label: "Years of Quality", value: "5+" },
-  { label: "Team Members", value: "10+" },
+export const STUDIO_PILLARS: StudioPillar[] = [
+  {
+    title: "Focused Studio",
+    description: "Dedicated to web development, landing pages, and custom full-stack apps.",
+  },
+  {
+    title: "Direct Collaboration",
+    description: "Work directly with the builder handling your architecture and interface.",
+  },
+  {
+    title: "Modern Web Stack",
+    description: "Built with Next.js, TypeScript, Tailwind CSS, FastAPI, and MongoDB.",
+  },
+  {
+    title: "Honest Scope",
+    description: "Clear deliverables, realistic timelines, and maintainable handoff.",
+  },
 ];
 
 export const WHY_CHOOSE_US = [
   {
     icon: "Users",
-    title: "Expertise",
+    title: "Direct Communication",
     description:
-      "Strong technical knowledge across modern web technologies.",
+      "Clear updates and direct collaboration from scoping through launch without agency handoff layers.",
   },
   {
     icon: "Zap",
-    title: "Agile Approach",
+    title: "Practical Execution",
     description:
-      "Flexible and iterative process for faster delivery.",
+      "Iterative milestones focused on shipping working, responsive pages and features quickly.",
   },
   {
     icon: "ShieldCheck",
-    title: "Quality Focus",
+    title: "Clean Foundations",
     description:
-      "Rigorous testing and clean, maintainable code.",
+      "Type-safe code, sensible validation, semantic HTML, and accessible responsive layouts.",
   },
   {
     icon: "Handshake",
-    title: "Long-term Support",
+    title: "Post-Launch Care",
     description:
-      "Ongoing support and maintenance for your digital products.",
+      "Optional ongoing website maintenance for updates, fixes, and steady improvements.",
   },
 ];
 
 export const COMPANY_INFO = {
   name: "NEXA DIGITAL",
-  tagline: "Digital experiences that drive growth",
+  tagline: "Focused digital development studio building fast websites, landing pages, and custom web apps",
   email: "nitinnegi71741@gmail.com",
-  phone: "+919354155749",
   location: "Bengaluru, India",
+  siteUrl: SITE_URL,
+  githubUrl: "https://github.com/nitinnegi2121",
 };

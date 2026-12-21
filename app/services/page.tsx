@@ -1,156 +1,160 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { 
-  Code2, 
-  Palette, 
-  PenTool,
-  Smartphone, 
-  Target, 
-  ShoppingCart, 
-  Cloud,
-  Webhook,
-  Wrench,
+import {
   ArrowRight,
   CheckCircle2,
-  LucideIcon
+  Code2,
+  Globe,
+  LayoutTemplate,
+  LucideIcon,
+  Webhook,
+  Wrench,
 } from "lucide-react";
-import { Section, Card, Button } from "@/components/ui";
+import { Section } from "@/components/ui";
 import { SERVICES } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Comprehensive digital services including web development, UI/UX design, mobile apps, digital strategy, e-commerce, and cloud solutions.",
+  description:
+    "Business website development, landing page development, custom web applications, API & payment integrations, and website maintenance by NEXA DIGITAL.",
+  alternates: { canonical: "/services" },
   openGraph: {
-    title: "Our Services | NEXA DIGITAL",
-    description: "Comprehensive digital services including web development, UI/UX design, mobile apps, digital strategy, e-commerce, and cloud solutions.",
+    title: "Services | NEXA DIGITAL",
+    description:
+      "Focused web development services: business websites, landing pages, custom web apps, API & payment integrations, and ongoing maintenance.",
+    url: "/services",
   },
 };
 
 const iconMap: Record<string, LucideIcon> = {
+  Globe,
+  LayoutTemplate,
   Code2,
-  Palette,
-  PenTool,
-  Smartphone,
-  Target,
-  ShoppingCart,
-  Cloud,
   Webhook,
   Wrench,
 };
 
 export default function ServicesPage() {
-  const process = [
+  const processSteps = [
     {
       step: "1",
-      title: "Discovery",
-      description: "We start by understanding your business, goals, challenges, and target audience through detailed consultations.",
+      title: "Scope & Discovery",
+      description:
+        "We clarify your goals, target audience, required pages, and integrations before outlining deliverables.",
     },
     {
       step: "2",
-      title: "Strategy",
-      description: "We develop a comprehensive strategy and roadmap tailored to your specific needs and objectives.",
+      title: "Structure & Layout",
+      description:
+        "We map out responsive page sections, user journeys, and clear calls to action for both mobile and desktop.",
     },
     {
       step: "3",
-      title: "Design",
-      description: "Our designers create intuitive, visually stunning interfaces that engage users and reflect your brand.",
+      title: "Development",
+      description:
+        "We build using clean TypeScript, Next.js, Tailwind CSS, and backend APIs where needed.",
     },
     {
       step: "4",
-      title: "Development",
-      description: "Our developers build robust, scalable solutions using the latest technologies and best practices.",
+      title: "Validation & QA",
+      description:
+        "We test forms, navigation links, SEO metadata, responsiveness, and production build health.",
     },
     {
       step: "5",
-      title: "Testing",
-      description: "Rigorous quality assurance ensures your solution works flawlessly across all devices and scenarios.",
+      title: "Launch & Handoff",
+      description:
+        "We deploy your project and share clear documentation for environment variables and upkeep.",
     },
     {
       step: "6",
-      title: "Launch & Support",
-      description: "We deploy your solution and provide ongoing support, maintenance, and optimization.",
+      title: "Maintenance",
+      description:
+        "Optional ongoing support for content updates, bug fixes, dependency upkeep, and refinements.",
+    },
+  ];
+
+  const techGroups = [
+    {
+      category: "Frontend",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML & CSS"],
+    },
+    {
+      category: "Backend & Data",
+      technologies: ["FastAPI", "Python", "MongoDB", "REST APIs", "WebSockets", "JWT Auth"],
+    },
+    {
+      category: "AI & Integrations",
+      technologies: ["Whisper", "Payment Gateways", "Webhooks", "Email APIs", "Vercel Deployment"],
     },
   ];
 
   return (
     <>
       {/* Hero Section */}
-      <Section className="pt-32 pb-20 lg:pt-40 lg:pb-32" background="default">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            Digital Solutions That <span className="gradient-text">Drive Results</span>
+      <Section className="pt-20 pb-14 lg:pt-24 lg:pb-16" background="default">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="section-pill mb-5">Services</div>
+          <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold mb-5 text-white tracking-tight">
+            Focused Services Built for{" "}
+            <span className="gradient-text">Real Delivery</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[var(--foreground-muted)]">
-            From strategy to execution, we provide end-to-end digital services 
-            that transform your business and exceed your expectations.
+          <p className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed">
+            Five core services covering business websites, landing pages, custom
+            web applications, integrations, and ongoing maintenance.
           </p>
         </div>
       </Section>
 
-      {/* Services Grid */}
+      {/* Services List */}
       <Section background="elevated">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Our <span className="gradient-text">Services</span>
-          </h2>
-          <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
-            Comprehensive solutions tailored to your unique business needs
-          </p>
-        </div>
+        <div className="space-y-6">
+          {SERVICES.map((service) => {
+            const Icon = iconMap[service.icon] || Code2;
 
-        <div className="space-y-12">
-          {SERVICES.map((service, index) => {
-            const Icon = iconMap[service.icon];
-            const isEven = index % 2 === 0;
-            
             return (
-              <Card 
-                key={service.id} 
-                className="p-8 lg:p-12"
-                hover
+              <div
+                key={service.id}
+                className="glass-card rounded-2xl p-6 sm:p-8 lg:p-10"
               >
-                <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${!isEven ? 'lg:flex-row-reverse' : ''}`}>
-                  {/* Icon & Title Column */}
-                  <div className={!isEven ? 'lg:order-2' : ''}>
-                    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center mb-6">
-                      {Icon && <Icon size={32} className="text-white" aria-hidden="true" />}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-7">
+                    <div className="icon-tile w-13 h-13 rounded-xl flex items-center justify-center mb-5">
+                      <Icon size={26} className="text-white" aria-hidden="true" />
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] mb-4">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                       {service.title}
-                    </h3>
-                    <p className="text-lg text-[var(--foreground-muted)] mb-6">
+                    </h2>
+                    <p className="text-[15.5px] text-[#A1A1B5] leading-relaxed mb-6 max-w-xl">
                       {service.description}
                     </p>
-                    <Link href="/contact">
-                      <Button variant="outline" className="group">
-                        Get Started
-                        <ArrowRight 
-                          size={18} 
-                          className="ml-2 group-hover:translate-x-1 transition-transform" 
-                          aria-hidden="true"
-                        />
-                      </Button>
+                    <Link
+                      href="/contact"
+                      className="btn-purple inline-flex items-center gap-2 h-10 px-5 rounded-lg text-[13.5px] font-semibold group"
+                    >
+                      Request This Service
+                      <ArrowRight
+                        size={15}
+                        className="transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
 
-                  {/* Features Column */}
-                  <div className={!isEven ? 'lg:order-1' : ''}>
-                    <h4 className="text-lg font-semibold text-[var(--foreground)] mb-4">
-                      What's Included:
-                    </h4>
+                  <div className="lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-8">
+                    <h3 className="text-[14px] font-semibold text-white uppercase tracking-wider mb-4">
+                      What Is Included
+                    </h3>
                     <ul className="space-y-3">
                       {service.features.map((feature, idx) => (
-                        <li 
-                          key={idx}
-                          className="flex items-start gap-3"
-                        >
-                          <CheckCircle2 
-                            size={20} 
-                            className="text-[var(--accent-purple)] flex-shrink-0 mt-0.5" 
+                        <li key={idx} className="flex items-start gap-3">
+                          <CheckCircle2
+                            size={18}
+                            className="text-[#A855F7] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <span className="text-[var(--foreground-muted)]">
+                          <span className="text-[14px] text-[#D4D4E4]">
                             {feature}
                           </span>
                         </li>
@@ -158,107 +162,97 @@ export default function ServicesPage() {
                     </ul>
                   </div>
                 </div>
-              </Card>
+              </div>
             );
           })}
         </div>
       </Section>
 
-      {/* Our Process */}
+      {/* Process */}
       <Section background="default">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+        <div className="text-center mb-12">
+          <div className="section-pill mb-4">Workflow</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
             Our <span className="gradient-text">Process</span>
           </h2>
-          <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
-            A proven approach that ensures successful project delivery
+          <p className="text-[15px] text-[#A1A1B5] max-w-2xl mx-auto">
+            A clear, predictable path from initial brief to deployment.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {process.map((step, index) => (
-            <Card key={index} className="p-6 relative">
-              <div className="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-lg">{step.step}</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {processSteps.map((step) => (
+            <div key={step.step} className="glass-card rounded-xl p-6">
+              <div className="w-9 h-9 rounded-full icon-tile flex items-center justify-center mb-4">
+                <span className="text-white font-bold text-sm">{step.step}</span>
               </div>
-              <h3 className="text-xl font-semibold text-[var(--foreground)] mb-3 mt-2">
+              <h3 className="text-[17px] font-semibold text-white mb-2">
                 {step.title}
               </h3>
-              <p className="text-[var(--foreground-muted)]">
+              <p className="text-[13.5px] text-[#9E9EB5] leading-relaxed">
                 {step.description}
               </p>
-            </Card>
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* Technologies */}
+      {/* Core Stack */}
       <Section background="elevated">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Technologies We <span className="gradient-text">Master</span>
+        <div className="text-center mb-12">
+          <div className="section-pill mb-4">Stack</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+            Core <span className="gradient-text">Technologies</span>
           </h2>
-          <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
-            We work with cutting-edge technologies to build robust, scalable solutions
+          <p className="text-[15px] text-[#A1A1B5] max-w-2xl mx-auto">
+            Practical tools demonstrated across our live work and production builds.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            {
-              category: "Frontend",
-              technologies: ["React", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-            },
-            {
-              category: "Backend",
-              technologies: ["Node.js", "Python", "PostgreSQL", "MongoDB", "GraphQL", "REST APIs"],
-            },
-            {
-              category: "DevOps & Cloud",
-              technologies: ["AWS", "Docker", "Kubernetes", "CI/CD", "Vercel", "Azure"],
-            },
-          ].map((tech, index) => (
-            <Card key={index} className="p-6">
-              <h3 className="text-xl font-semibold text-[var(--foreground)] mb-4">
-                {tech.category}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {techGroups.map((group) => (
+            <div key={group.category} className="glass-card rounded-xl p-6">
+              <h3 className="text-[17px] font-semibold text-white mb-4">
+                {group.category}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {tech.technologies.map((item, idx) => (
+                {group.technologies.map((item) => (
                   <span
-                    key={idx}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--surface-elevated)] text-sm text-[var(--foreground-muted)] border border-[var(--border)]"
+                    key={item}
+                    className="px-3 py-1.5 rounded-full bg-white/[0.05] text-[12.5px] text-[#D4D4E4] border border-white/[0.09]"
                   >
                     {item}
                   </span>
                 ))}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* CTA Section */}
+      {/* CTA */}
       <Section background="default">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--accent-purple-dark)] via-[var(--accent-purple)] to-[var(--accent-purple-light)] p-8 sm:p-12 lg:p-16">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl" />
-          </div>
-
-          <div className="relative z-10 text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-              Ready to Start Your Project?
+        <div
+          className="relative overflow-hidden rounded-2xl p-8 sm:p-12 text-center"
+          style={{
+            background:
+              "linear-gradient(100deg, #5B21B6 0%, #7C3AED 48%, #9333EA 100%)",
+          }}
+        >
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Need Help Scoping Your Website or App?
             </h2>
-            <p className="text-lg text-white/90 mb-8">
-              Let's discuss how our services can help you achieve your business goals.
+            <p className="text-[15.5px] text-white/90 mb-7">
+              Share your goals and we will reply with honest feedback on scope,
+              approach, and next steps.
             </p>
-            <Link href="/contact">
-              <Button 
-                size="lg"
-                className="bg-white text-[var(--accent-purple-dark)] hover:bg-white/90 shadow-xl"
-              >
-                Get in Touch
-              </Button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 h-11 px-7 rounded-lg bg-white text-[#4C1D95] text-[14px] font-semibold shadow-lg hover:bg-purple-50 transition-colors"
+            >
+              Get in Touch
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

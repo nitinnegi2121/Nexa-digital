@@ -1,241 +1,226 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExternalLink, Filter } from "lucide-react";
-import { Card, Section, Button } from "@/components/ui";
-import { DEMO_PROJECTS } from "@/lib/constants";
-
-// Note: Metadata must be in a separate server component or layout when using 'use client'
+import Link from "next/link";
+import { ArrowRight, ExternalLink, Filter, Github, Info } from "lucide-react";
+import { Section } from "@/components/ui";
+import { PROJECTS, VOXSCRIPT_CASE_STUDY } from "@/lib/constants";
+import { PROJECT_PREVIEWS, VoxScriptPreview } from "@/components/work/ProjectPreviews";
 
 export default function WorkPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedFilter, setSelectedFilter] = useState<"All" | "Live" | "Concept">("All");
 
-  // Get unique categories
-  const categories = ["All", ...Array.from(new Set(DEMO_PROJECTS.map(p => p.category)))];
-
-  // Filter projects based on selected category
-  const filteredProjects = selectedCategory === "All" 
-    ? DEMO_PROJECTS 
-    : DEMO_PROJECTS.filter(p => p.category === selectedCategory);
+  const filteredProjects = PROJECTS.filter((project) => {
+    if (selectedFilter === "All") return true;
+    if (selectedFilter === "Live") return project.status === "live";
+    return project.status === "concept";
+  });
 
   return (
     <>
       {/* Hero Section */}
-      <Section className="pt-32 pb-20 lg:pt-40 lg:pb-32" background="default">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            Our <span className="gradient-text">Portfolio</span>
+      <Section className="pt-20 pb-14 lg:pt-24 lg:pb-16" background="default">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="section-pill mb-5">Portfolio</div>
+          <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold mb-5 text-white tracking-tight">
+            Live Work &amp; <span className="gradient-text">Concept Projects</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[var(--foreground-muted)]">
-            Explore our collection of successful projects and digital solutions. 
-            All projects shown are concept designs created for portfolio demonstration purposes.
+          <p className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed">
+            Real deployed software is clearly separated from fictional concept
+            designs so you always know what is live and built end to end.
           </p>
         </div>
       </Section>
 
-      {/* Filter & Projects */}
+      {/* Featured Live Case Study Spotlight */}
       <Section background="elevated">
-        {/* Category Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-          <div className="flex items-center gap-2 text-[var(--foreground-muted)] text-sm mr-2">
-            <Filter size={18} aria-hidden="true" />
-            <span>Filter:</span>
+        <div className="mb-8 flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Verified Live Project
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              Featured Case Study: {VOXSCRIPT_CASE_STUDY.title}
+            </h2>
           </div>
-          {categories.map((category) => (
+          <Link
+            href="/work/voxscript-ai"
+            className="btn-purple inline-flex items-center gap-2 h-10 px-5 rounded-lg text-[13.5px] font-semibold"
+          >
+            Open Full Case Study
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="glass-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-6 h-[240px] sm:h-[290px] lg:h-auto border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+            <VoxScriptPreview />
+          </div>
+          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div>
+              <p className="text-[14.5px] text-[#CFCFE2] leading-relaxed mb-4">
+                {VOXSCRIPT_CASE_STUDY.overview}
+              </p>
+              <div className="flex flex-wrap gap-2 mb-5">
+                {VOXSCRIPT_CASE_STUDY.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.06] text-[#E4E4F0] border border-white/[0.1]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={VOXSCRIPT_CASE_STUDY.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-purple inline-flex items-center gap-2 h-10 px-5 rounded-lg text-[13.5px] font-semibold"
+              >
+                Live Demo
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={VOXSCRIPT_CASE_STUDY.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-white/20 bg-white/[0.04] text-white text-[13.5px] font-medium hover:bg-white/[0.09] transition-colors"
+              >
+                <Github size={15} aria-hidden="true" />
+                GitHub Source
+              </a>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Filter & All Portfolio Items */}
+      <Section background="default">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <div className="flex items-center gap-2 text-[#9E9EB5] text-sm mr-1">
+            <Filter size={16} aria-hidden="true" />
+            <span>Show:</span>
+          </div>
+          {(["All", "Live", "Concept"] as const).map((filter) => (
             <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
+              key={filter}
+              type="button"
+              onClick={() => setSelectedFilter(filter)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                selectedCategory === category
-                  ? "bg-gradient-to-r from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] text-white shadow-lg shadow-purple-500/20"
-                  : "bg-[var(--surface)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] border border-[var(--border)]"
+                selectedFilter === filter
+                  ? "btn-purple"
+                  : "bg-white/[0.04] text-[#B8B8CC] hover:text-white hover:bg-white/[0.08] border border-white/[0.08]"
               }`}
-              aria-pressed={selectedCategory === category}
+              aria-pressed={selectedFilter === filter}
             >
-              {category}
+              {filter === "All"
+                ? "All Projects"
+                : filter === "Live"
+                ? "Live Projects"
+                : "Concept Projects"}
             </button>
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filteredProjects.map((project) => (
-            <Card key={project.id} hover className="flex flex-col overflow-hidden p-0 group">
-              {/* Project Image Placeholder */}
-              <div className="relative h-56 bg-gradient-to-br from-purple-500/20 to-purple-700/20 flex items-center justify-center overflow-hidden">
-                <ExternalLink 
-                  size={48} 
-                  className="text-[var(--accent-purple)]/50 group-hover:scale-110 transition-transform duration-300" 
-                  aria-hidden="true" 
-                />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300" />
-                
-                {/* Category Badge */}
-                <div className="absolute top-4 left-4">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[var(--accent-purple)] text-white shadow-lg">
-                    {project.category}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => {
+            const Preview = PROJECT_PREVIEWS[project.id] || VoxScriptPreview;
+            const isLive = project.status === "live";
+
+            return (
+              <div
+                key={project.id}
+                className="glass-card rounded-xl overflow-hidden flex flex-col"
+              >
+                <div className="relative h-[185px] border-b border-white/[0.08]">
+                  <Preview />
+                  <span
+                    className={`absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border backdrop-blur-md ${
+                      isLive
+                        ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40"
+                        : "bg-[#070510]/80 text-[#E4E4F0] border-white/20"
+                    }`}
+                  >
+                    {isLive ? "Live Project" : "Concept Project"}
                   </span>
                 </div>
-              </div>
 
-              {/* Project Info */}
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-semibold text-[var(--foreground)] mb-2 group-hover:text-[var(--accent-purple)] transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-[var(--foreground-muted)] mb-4 flex-1 text-sm line-clamp-3">
-                  {project.description}
-                </p>
-                
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-1 rounded text-xs bg-[var(--surface-elevated)] text-[var(--foreground-muted)] border border-[var(--border)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* View Project Button */}
-                <Button 
-                  variant="outline" 
-                  className="w-full group-hover:border-[var(--accent-purple)] group-hover:text-[var(--accent-purple)]"
-                  size="sm"
-                >
-                  View Details
-                  <ExternalLink size={14} className="ml-2" aria-hidden="true" />
-                </Button>
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        {/* No Results */}
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-lg text-[var(--foreground-muted)]">
-              No projects found in this category.
-            </p>
-          </div>
-        )}
-      </Section>
-
-      {/* Project Stats */}
-      <Section background="default">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { value: "200+", label: "Projects Completed" },
-            { value: "150+", label: "Happy Clients" },
-            { value: "15+", label: "Industries Served" },
-            { value: "98%", label: "Client Satisfaction" },
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold gradient-text mb-2">
-                {stat.value}
-              </div>
-              <div className="text-sm text-[var(--foreground-muted)]">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Process Overview */}
-      <Section background="elevated">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              How We Bring Projects to <span className="gradient-text">Life</span>
-            </h2>
-            <p className="text-lg text-[var(--foreground-muted)]">
-              Our proven methodology ensures consistent, high-quality results
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {
-                title: "Research & Planning",
-                description: "We start with thorough research, competitive analysis, and strategic planning to ensure project success.",
-              },
-              {
-                title: "Design & Prototyping",
-                description: "Our designers create detailed mockups and interactive prototypes for client approval before development.",
-              },
-              {
-                title: "Agile Development",
-                description: "We use agile methodology with regular sprints, allowing for flexibility and continuous client feedback.",
-              },
-              {
-                title: "Quality Assurance",
-                description: "Comprehensive testing across devices, browsers, and scenarios ensures flawless functionality.",
-              },
-            ].map((step, index) => (
-              <Card key={index} className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-bold">{index + 1}</span>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-[17px] font-semibold text-white mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-[13px] text-[#9E9EB5] leading-relaxed mb-4 flex-1">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full text-[11px] bg-white/[0.06] text-[#D4D4E4] border border-white/[0.09]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-[var(--foreground-muted)]">
-                      {step.description}
+
+                  {isLive ? (
+                    <div className="flex flex-wrap gap-2.5">
+                      {project.caseStudyUrl && (
+                        <Link
+                          href={project.caseStudyUrl}
+                          className="btn-purple inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[12.5px] font-semibold"
+                        >
+                          Case Study
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
+                      )}
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-white/20 text-[12.5px] text-white hover:bg-white/[0.07] transition-colors"
+                        >
+                          Live Demo
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-[12px] text-[#8E8EA6] italic">
+                      Fictional concept design — not a live client deployment.
                     </p>
-                  </div>
+                  )}
                 </div>
-              </Card>
-            ))}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </Section>
 
-      {/* Disclaimer */}
-      <Section background="default">
-        <div className="max-w-3xl mx-auto">
-          <Card className="p-6 bg-[var(--surface-elevated)] border-[var(--accent-purple)]/20">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--accent-purple)]/10 flex items-center justify-center flex-shrink-0">
-                <ExternalLink size={20} className="text-[var(--accent-purple)]" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-                  Portfolio Notice
-                </h3>
-                <p className="text-sm text-[var(--foreground-muted)] leading-relaxed">
-                  All projects displayed on this page are concept designs and demonstrations 
-                  created for portfolio purposes. They showcase our design capabilities, 
-                  technical expertise, and approach to solving various business challenges. 
-                  For information about our actual client work and case studies, please{" "}
-                  <a href="/contact" className="text-[var(--accent-purple)] hover:underline">
-                    contact us
-                  </a>.
-                </p>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </Section>
-
-      {/* CTA */}
+      {/* Transparency Note */}
       <Section background="elevated">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Ready to Start Your Project?
-          </h2>
-          <p className="text-lg text-[var(--foreground-muted)] mb-8">
-            Let's create something amazing together. Get in touch to discuss your next digital project.
-          </p>
-          <a href="/contact">
-            <Button size="lg">
-              Start Your Project
-            </Button>
-          </a>
+        <div className="max-w-3xl mx-auto">
+          <div className="glass-card rounded-xl p-6 border-[#A855F7]/25 flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 border border-[#A855F7]/30 flex items-center justify-center shrink-0">
+              <Info size={19} className="text-[#C084FC]" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-[16.5px] font-semibold text-white mb-1.5">
+                Portfolio Transparency
+              </h2>
+              <p className="text-[13.5px] text-[#A1A1B5] leading-relaxed">
+                VoxScript AI is a live deployed project with public source code.
+                Items labeled &ldquo;Concept Project&rdquo; (StyleHub Concept,
+                WellTrack Concept, and TaskFlow Concept) are fictional UI
+                demonstrations created to show layout, responsiveness, and design
+                craft—not live client engagements.
+              </p>
+            </div>
+          </div>
         </div>
       </Section>
     </>

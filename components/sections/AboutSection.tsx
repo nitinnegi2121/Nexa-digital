@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   CheckCircle2,
   Heart,
   Lightbulb,
@@ -14,34 +16,34 @@ import { Section } from "@/components/ui";
 const values = [
   {
     icon: Trophy,
-    title: "Excellence",
+    title: "Craft",
     description:
-      "Delivering high-quality solutions that exceed expectations.",
+      "Attention to layout clarity, responsive behavior, and maintainable code.",
   },
   {
     icon: Users,
     title: "Collaboration",
     description:
-      "Working closely with clients for shared success.",
+      "Direct communication and honest scope alignment from day one.",
   },
   {
     icon: Lightbulb,
-    title: "Innovation",
+    title: "Practical Engineering",
     description:
-      "Using modern technologies and creative ideas to solve problems.",
+      "Using proven modern web tools suited to the problem, not buzzwords.",
   },
   {
     icon: Heart,
-    title: "Passion",
+    title: "Accountability",
     description:
-      "A genuine passion for building impactful digital products.",
+      "Shipping what is promised and clearly distinguishing live work from concepts.",
   },
 ];
 
 const highlights = [
-  "Client-focused approach",
-  "Modern tech stack",
-  "Clean and maintainable code",
+  "Focused digital development studio",
+  "Direct builder communication",
+  "Clean, maintainable TypeScript & Next.js code",
 ];
 
 const AboutSection: React.FC = () => {
@@ -52,7 +54,6 @@ const AboutSection: React.FC = () => {
       className="relative py-16 sm:py-20 lg:py-24 overflow-hidden"
       background="elevated"
     >
-      {/* Subtle left ambient violet light */}
       <div
         className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[420px] h-[340px] rounded-full opacity-15 blur-[110px]"
         style={{ background: "radial-gradient(circle, #9333EA 0%, transparent 70%)" }}
@@ -69,15 +70,16 @@ const AboutSection: React.FC = () => {
         >
           <div className="section-pill mb-4">About Us</div>
           <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-white tracking-tight leading-[1.15] mb-4">
-            Building{" "}
-            <span className="gradient-text">Digital Excellence</span>
+            A Focused{" "}
+            <span className="gradient-text">Development Studio</span>
           </h2>
           <p className="text-[14.5px] text-[#A1A1B5] leading-[1.68] mb-5">
-            NEXA DIGITAL is a digital studio focused on building modern,
-            user-friendly and high-performance digital solutions. We combine
-            technology, design and strategy to help businesses grow online.
+            NEXA DIGITAL is a focused digital development studio building
+            business websites, landing pages, and custom web applications. We
+            keep our scope intentionally tight so every project gets careful
+            implementation, clear communication, and clean handoff.
           </p>
-          <ul className="space-y-2.5">
+          <ul className="space-y-2.5 mb-6">
             {highlights.map((item) => (
               <li
                 key={item}
@@ -92,6 +94,17 @@ const AboutSection: React.FC = () => {
               </li>
             ))}
           </ul>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#D8B4FE] hover:text-white transition-colors group"
+          >
+            More About the Studio
+            <ArrowRight
+              size={15}
+              className="transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         </motion.div>
 
         {/* Right Column - 2×2 Values Grid */}

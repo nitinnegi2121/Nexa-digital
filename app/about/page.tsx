@@ -1,24 +1,30 @@
 import React from "react";
 import { Metadata } from "next";
-import { 
-  Target, 
-  Eye, 
-  Award, 
-  Users, 
-  Lightbulb, 
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  Code2,
+  Eye,
   Heart,
-  TrendingUp,
-  Shield
+  Lightbulb,
+  Shield,
+  Target,
+  Users,
 } from "lucide-react";
 import { Section, Card } from "@/components/ui";
-import { COMPANY_STATS } from "@/lib/constants";
+import { STUDIO_PILLARS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about NEXA DIGITAL - our mission, values, and the team behind innovative digital solutions that drive business growth.",
+  description:
+    "NEXA DIGITAL is a focused digital development studio specializing in business websites, landing pages, custom web applications, API integrations, and website maintenance.",
+  alternates: { canonical: "/about" },
   openGraph: {
     title: "About Us | NEXA DIGITAL",
-    description: "Learn about NEXA DIGITAL - our mission, values, and the team behind innovative digital solutions.",
+    description:
+      "Learn about NEXA DIGITAL — a focused digital development studio prioritizing clean engineering, honest scope, and direct collaboration.",
+    url: "/about",
   },
 };
 
@@ -26,148 +32,163 @@ export default function AboutPage() {
   const values = [
     {
       icon: Award,
-      title: "Excellence",
-      description: "We pursue excellence in every aspect of our work, from initial consultation to final delivery and beyond.",
+      title: "Quality Craft",
+      description:
+        "Clean visual hierarchy, responsive layouts, and maintainable code that stays easy to update over time.",
     },
     {
       icon: Users,
-      title: "Collaboration",
-      description: "We believe in working closely with our clients as partners, fostering open communication and shared success.",
+      title: "Direct Collaboration",
+      description:
+        "Straightforward communication without unnecessary layers so requirements stay clear from start to launch.",
     },
     {
       icon: Lightbulb,
-      title: "Innovation",
-      description: "We stay at the forefront of technology, constantly exploring new tools and methodologies to deliver cutting-edge solutions.",
+      title: "Practical Engineering",
+      description:
+        "Choosing proven technologies suited to the problem rather than adding unnecessary complexity.",
     },
     {
       icon: Heart,
-      title: "Passion",
-      description: "We're genuinely passionate about creating digital experiences that make a meaningful difference for businesses and users.",
+      title: "Real Ownership",
+      description:
+        "Treating every project carefully and standing behind the work after handoff with optional maintenance.",
     },
     {
-      icon: TrendingUp,
-      title: "Growth Mindset",
-      description: "We're committed to continuous learning and improvement, both for ourselves and our clients' businesses.",
+      icon: Code2,
+      title: "Modern Web Foundations",
+      description:
+        "Building on Next.js, React, TypeScript, Tailwind CSS, FastAPI, and MongoDB where they fit the use case.",
     },
     {
       icon: Shield,
-      title: "Integrity",
-      description: "We operate with transparency, honesty, and ethical practices in all our client relationships and business dealings.",
+      title: "Transparency",
+      description:
+        "Being honest about scope, timelines, and capabilities—including clearly labeling concept work vs. live projects.",
     },
   ];
 
   return (
     <>
       {/* Hero Section */}
-      <Section className="pt-32 pb-20 lg:pt-40 lg:pb-32" background="default">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            Building <span className="gradient-text">Digital Excellence</span>
+      <Section className="pt-20 pb-16 lg:pt-24 lg:pb-20" background="default">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="section-pill mb-5">About NEXA DIGITAL</div>
+          <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold mb-5 text-white tracking-tight">
+            A Focused Digital{" "}
+            <span className="gradient-text">Development Studio</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[var(--foreground-muted)] mb-8">
-            We're a digital agency passionate about creating innovative solutions 
-            that help businesses thrive in the digital age.
+          <p className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed">
+            NEXA DIGITAL is an independent, focused web development studio built
+            to help businesses launch fast, credible websites, high-clarity
+            landing pages, and custom full-stack web applications without agency
+            bloat or exaggerated claims.
           </p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
-          {COMPANY_STATS.map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold gradient-text mb-2">
-                {stat.value}
-              </div>
-              <div className="text-sm text-[var(--foreground-muted)]">
-                {stat.label}
-              </div>
+        {/* Studio Pillars (replacing unverified numeric stats) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
+          {STUDIO_PILLARS.map((pillar) => (
+            <div key={pillar.title} className="glass-card rounded-xl p-5">
+              <h2 className="text-[16px] font-semibold text-white mb-1.5">
+                {pillar.title}
+              </h2>
+              <p className="text-[13px] text-[#9E9EB5] leading-relaxed">
+                {pillar.description}
+              </p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* Mission & Vision */}
+      {/* Mission & Approach */}
       <Section background="elevated">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          <Card className="p-8">
-            <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center mb-6">
-              <Target size={28} className="text-white" aria-hidden="true" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <Card className="glass-card p-8 border-white/10">
+            <div className="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+              <Target size={24} className="text-white" aria-hidden="true" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] mb-4">
-              Our Mission
-            </h2>
-            <p className="text-[var(--foreground-muted)] leading-relaxed">
-              To empower businesses with innovative digital solutions that drive growth, 
-              enhance user experiences, and create lasting value. We're committed to being 
-              more than just a service provider – we're your strategic partner in digital 
-              transformation.
+            <h2 className="text-2xl font-bold text-white mb-3">Our Focus</h2>
+            <p className="text-[#A1A1B5] leading-relaxed text-[15px]">
+              We concentrate on work we can genuinely execute well: business
+              websites, focused landing pages, custom web applications, API and
+              payment integrations, and ongoing website maintenance. Keeping the
+              scope clear allows reliable delivery and clean code.
             </p>
           </Card>
 
-          <Card className="p-8">
-            <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center mb-6">
-              <Eye size={28} className="text-white" aria-hidden="true" />
+          <Card className="glass-card p-8 border-white/10">
+            <div className="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+              <Eye size={24} className="text-white" aria-hidden="true" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] mb-4">
-              Our Vision
-            </h2>
-            <p className="text-[var(--foreground-muted)] leading-relaxed">
-              To be a trusted and innovative digital agency, known for delivering 
-              exceptional results and building long-term partnerships. We envision helping 
-              businesses of all sizes access world-class digital solutions.
+            <h2 className="text-2xl font-bold text-white mb-3">How We Communicate</h2>
+            <p className="text-[#A1A1B5] leading-relaxed text-[15px]">
+              No inflated metrics, invented reviews, or vague agency promises.
+              Every engagement starts with a realistic discussion of your goals,
+              technical requirements, deliverables, and what is required for a
+              smooth launch.
             </p>
           </Card>
         </div>
       </Section>
 
-      {/* Our Approach */}
+      {/* Working Process */}
       <Section background="default">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              Our <span className="gradient-text">Approach</span>
+          <div className="text-center mb-12">
+            <div className="section-pill mb-4">Process</div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+              How We <span className="gradient-text">Work</span>
             </h2>
-            <p className="text-lg text-[var(--foreground-muted)]">
-              How we work with clients to deliver exceptional results
+            <p className="text-[15px] text-[#A1A1B5]">
+              A straightforward workflow built for clarity and momentum.
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
               {
-                title: "Understanding Your Needs",
-                description: "We begin by deeply understanding your business goals, challenges, and target audience through thorough discovery and consultation.",
+                title: "Scoping & Requirements",
+                description:
+                  "We align on the pages, user flows, integrations, and technical constraints before writing code.",
               },
               {
-                title: "Strategic Planning",
-                description: "We develop a comprehensive strategy and roadmap tailored to your specific needs, ensuring alignment with your business objectives.",
+                title: "Structure & Interface",
+                description:
+                  "Information hierarchy, mobile responsiveness, and clear conversion paths come before decorative polish.",
               },
               {
-                title: "Collaborative Execution",
-                description: "We work closely with you throughout the development process, maintaining open communication and incorporating feedback at every stage.",
+                title: "Focused Development",
+                description:
+                  "Clean implementation using modern web tooling with validation, accessible markup, and SEO fundamentals.",
               },
               {
-                title: "Quality Delivery",
-                description: "We deliver polished, tested solutions that meet the highest standards of quality, performance, and user experience.",
+                title: "Review & Testing",
+                description:
+                  "Checking links, responsiveness, forms, error states, and build stability before deployment.",
               },
               {
-                title: "Ongoing Partnership",
-                description: "We provide continued support and optimization to ensure your digital solutions evolve with your business needs.",
+                title: "Handoff & Optional Maintenance",
+                description:
+                  "Clear deployment and ongoing support if you want help with updates, fixes, or future improvements.",
               },
             ].map((item, index) => (
               <div
-                key={index}
-                className="flex gap-4 p-6 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent-purple)]/50 transition-colors duration-300"
+                key={item.title}
+                className="flex gap-4 p-5 rounded-xl glass-card"
               >
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center">
-                    <span className="text-white font-bold">{index + 1}</span>
+                <div className="shrink-0">
+                  <div className="w-9 h-9 rounded-full icon-tile flex items-center justify-center">
+                    <span className="text-white text-sm font-bold">
+                      {index + 1}
+                    </span>
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+                  <h3 className="text-[16.5px] font-semibold text-white mb-1">
                     {item.title}
                   </h3>
-                  <p className="text-[var(--foreground-muted)]">
+                  <p className="text-[14px] text-[#9E9EB5] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -177,93 +198,50 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Core Values */}
+      {/* Principles */}
       <Section background="elevated">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Our Core <span className="gradient-text">Values</span>
+        <div className="text-center mb-12">
+          <div className="section-pill mb-4">Values</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+            Operating <span className="gradient-text">Principles</span>
           </h2>
-          <p className="text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto">
-            The principles that guide everything we do
+          <p className="text-[15px] text-[#A1A1B5] max-w-2xl mx-auto">
+            The standards guiding every website and web application we build.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {values.map((value, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {values.map((value) => {
             const Icon = value.icon;
             return (
-              <Card key={index} hover className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center mb-4">
-                  <Icon size={24} className="text-white" aria-hidden="true" />
+              <div key={value.title} className="glass-card rounded-xl p-6">
+                <div className="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#A855F7]/30 flex items-center justify-center mb-4">
+                  <Icon
+                    size={20}
+                    className="text-[#C084FC]"
+                    aria-hidden="true"
+                  />
                 </div>
-                <h3 className="text-xl font-semibold text-[var(--foreground)] mb-3">
+                <h3 className="text-[17px] font-semibold text-white mb-2">
                   {value.title}
                 </h3>
-                <p className="text-[var(--foreground-muted)]">
+                <p className="text-[13.5px] text-[#9E9EB5] leading-relaxed">
                   {value.description}
                 </p>
-              </Card>
+              </div>
             );
           })}
         </div>
-      </Section>
 
-      {/* What Sets Us Apart */}
-      <Section background="default">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              What Sets Us <span className="gradient-text">Apart</span>
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {[
-              {
-                title: "Client-Centric Approach",
-                description: "Your success is our success. We take the time to understand your business, challenges, and goals, ensuring our solutions are perfectly aligned with your needs.",
-              },
-              {
-                title: "Technical Excellence",
-                description: "Our team consists of skilled developers, designers, and strategists who are experts in their respective fields and stay current with the latest technologies.",
-              },
-              {
-                title: "Quality-Focused Development",
-                description: "We prioritize clean code, rigorous testing, and best practices to deliver robust solutions that perform reliably and scale with your business.",
-              },
-              {
-                title: "End-to-End Solutions",
-                description: "From initial strategy to design, development, launch, and ongoing support, we provide comprehensive services that cover all aspects of your digital needs.",
-              },
-              {
-                title: "Transparent Communication",
-                description: "We believe in keeping you informed every step of the way. Regular updates, clear timelines, and honest feedback are core to how we work.",
-              },
-              {
-                title: "Long-Term Partnership",
-                description: "We don't just complete projects and move on. We build lasting relationships, providing ongoing support and helping your digital presence evolve with your business.",
-              },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="flex gap-4 p-6 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent-purple)]/50 transition-colors duration-300"
-              >
-                <div className="flex-shrink-0">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">{index + 1}</span>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-[var(--foreground-muted)]">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Bottom CTA */}
+        <div className="text-center mt-12">
+          <Link
+            href="/contact"
+            className="btn-purple inline-flex items-center justify-center gap-2 h-11 px-7 rounded-lg text-[14px] font-semibold"
+          >
+            Start a Conversation
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </Section>
     </>

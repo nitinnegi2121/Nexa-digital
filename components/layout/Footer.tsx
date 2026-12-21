@@ -1,20 +1,12 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, Github, Linkedin, Twitter, Youtube } from "lucide-react";
-import { NAV_LINKS, COMPANY_INFO } from "@/lib/constants";
+import { Mail, MapPin, Github, ArrowUpRight } from "lucide-react";
+import { NAV_LINKS, COMPANY_INFO, VOXSCRIPT_CASE_STUDY } from "@/lib/constants";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
+import CurrentYear from "./CurrentYear";
 
 const Footer: React.FC = () => {
-  const currentYear = 2024;
-
-  const socials = [
-    { label: "GitHub", href: "https://github.com/nitinnegi2121", icon: Github },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/nitin-singh122/", icon: Linkedin },
-    { label: "Twitter", href: "https://x.com/NitinSingh21650", icon: Twitter },
-    { label: "YouTube", href: "https://www.youtube.com/@nh-2123", icon: Youtube },
-  ];
-
   return (
     <footer className="relative bg-[#070510] border-t border-white/[0.08]">
       <Container>
@@ -26,29 +18,36 @@ const Footer: React.FC = () => {
                 <Logo size="sm" />
               </Link>
               <p className="text-[13.5px] leading-relaxed text-[#A1A1B5] max-w-xs mb-6">
-                {COMPANY_INFO.tagline}. We create innovative digital solutions for modern businesses.
+                {COMPANY_INFO.tagline}.
               </p>
-              <div className="flex items-center gap-3">
-                {socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-[#D4D4E4] hover:text-white hover:bg-[#8B5CF6]/25 hover:border-[#A855F7]/50 transition-all duration-200"
-                  >
-                    <Icon size={15} />
-                  </a>
-                ))}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={COMPANY_INFO.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.09] text-[12px] text-[#D4D4E4] hover:text-white hover:bg-[#8B5CF6]/20 hover:border-[#A855F7]/45 transition-all duration-200"
+                >
+                  <Github size={14} aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={VOXSCRIPT_CASE_STUDY.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.09] text-[12px] text-[#D4D4E4] hover:text-white hover:bg-[#8B5CF6]/20 hover:border-[#A855F7]/45 transition-all duration-200"
+                >
+                  <span>VoxScript AI</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
               </div>
             </div>
 
             {/* Quick Links */}
             <div className="md:col-span-3 md:col-start-6">
-              <h3 className="text-[14px] font-semibold text-white mb-4">
+              <h2 className="text-[14px] font-semibold text-white mb-4">
                 Quick Links
-              </h3>
+              </h2>
               <ul className="space-y-2.5">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
@@ -60,15 +59,23 @@ const Footer: React.FC = () => {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/work/voxscript-ai"
+                    className="text-[13.5px] text-[#A1A1B5] hover:text-[#C084FC] transition-colors"
+                  >
+                    VoxScript AI Case Study
+                  </Link>
+                </li>
               </ul>
             </div>
 
-            {/* Contact Us */}
+            {/* Contact & Legal */}
             <div className="md:col-span-4">
-              <h3 className="text-[14px] font-semibold text-white mb-4">
-                Contact Us
-              </h3>
-              <ul className="space-y-3 text-[13.5px] text-[#A1A1B5]">
+              <h2 className="text-[14px] font-semibold text-white mb-4">
+                Contact &amp; Legal
+              </h2>
+              <ul className="space-y-3 text-[13.5px] text-[#A1A1B5] mb-5">
                 <li>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
@@ -78,26 +85,28 @@ const Footer: React.FC = () => {
                     <span>{COMPANY_INFO.email}</span>
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-                    className="inline-flex items-center gap-3 hover:text-white transition-colors"
-                  >
-                    <Phone size={15} className="text-[#C084FC] shrink-0" aria-hidden="true" />
-                    <span>{COMPANY_INFO.phone}</span>
-                  </a>
-                </li>
                 <li className="inline-flex items-center gap-3">
                   <MapPin size={15} className="text-[#C084FC] shrink-0" aria-hidden="true" />
                   <span>{COMPANY_INFO.location}</span>
                 </li>
               </ul>
+              <div className="flex items-center gap-4 text-[12.5px] text-[#9E9EB5]">
+                <Link href="/privacy" className="hover:text-[#C084FC] transition-colors">
+                  Privacy Policy
+                </Link>
+                <span className="text-white/15">·</span>
+                <Link href="/terms" className="hover:text-[#C084FC] transition-colors">
+                  Terms of Service
+                </Link>
+              </div>
             </div>
           </div>
 
           {/* Bottom Bar */}
           <div className="mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row justify-between items-center gap-3 text-[12.5px] text-[#8E8EA6]">
-            <p>© {currentYear} {COMPANY_INFO.name}. All rights reserved.</p>
+            <p>
+              © <Suspense fallback={<span>2026</span>}><CurrentYear /></Suspense> {COMPANY_INFO.name}. All rights reserved.
+            </p>
             <p>Built with Next.js, TypeScript and Tailwind CSS.</p>
           </div>
         </div>

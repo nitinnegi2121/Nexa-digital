@@ -1,11 +1,15 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Work",
-  description: "Explore our portfolio of successful digital projects including web applications, mobile apps, e-commerce solutions, and more. Concept designs showcasing our expertise.",
+  title: "Portfolio & Case Studies",
+  description:
+    "Explore live software including the VoxScript AI case study alongside clearly labeled concept UI projects by NEXA DIGITAL.",
+  alternates: { canonical: "/work" },
   openGraph: {
-    title: "Our Work | NEXA DIGITAL",
-    description: "Explore our portfolio of successful digital projects including web applications, mobile apps, e-commerce solutions, and more.",
+    title: "Portfolio & Case Studies | NEXA DIGITAL",
+    description:
+      "Explore live software including the VoxScript AI case study alongside clearly labeled concept UI projects.",
+    url: "/work",
   },
 };
 

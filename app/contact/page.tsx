@@ -1,54 +1,121 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, Send, Loader2, CheckCircle2 } from "lucide-react";
-import { Section, Card, Input, Textarea, Button } from "@/components/ui";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
+import { Section, Input, Textarea, Button } from "@/components/ui";
 import { COMPANY_INFO } from "@/lib/constants";
 
-// Zod validation schema
 const contactFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters").max(100, "Name is too long"),
-  email: z.string().email("Please enter a valid email address"),
-  company: z.string().max(100, "Company name is too long").optional(),
-  message: z.string().min(10, "Message must be at least 10 characters").max(1000, "Message is too long"),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(100, "Name is too long"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  company: z.string().trim().max(100, "Company name is too long").optional(),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Message must be at least 10 characters")
+    .max(2000, "Message is too long"),
+  website: z.string().max(200).optional(),
 });
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [cooldownActive, setCooldownActive] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
 
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      company: "",
+      message: "",
+      website: "",
+    },
   });
 
   const onSubmit = async (data: ContactFormData) => {
+    if (isSubmitting || cooldownActive) return;
+
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setStatusMessage("");
 
     try {
-      // Simulate form submission (replace with actual API call)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-      console.log("Form data:", data);
+      const payload = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        message?: string;
+        error?: string;
+        fieldErrors?: Record<string, string[] | undefined>;
+      };
+
+      if (!response.ok) {
+        if (payload.fieldErrors) {
+          for (const [field, messages] of Object.entries(payload.fieldErrors)) {
+            const firstMessage = messages?.[0];
+            if (
+              firstMessage &&
+              (field === "name" ||
+                field === "email" ||
+                field === "company" ||
+                field === "message")
+            ) {
+              setError(field, { type: "server", message: firstMessage });
+            }
+          }
+        }
+        setSubmitStatus("error");
+        setStatusMessage(
+          payload.error ||
+            `We could not send your message right now. Please email us directly at ${COMPANY_INFO.email}.`
+        );
+        return;
+      }
 
       setSubmitStatus("success");
+      setStatusMessage(
+        payload.message ||
+          "Thank you for your inquiry. We will respond by email."
+      );
       reset();
 
-      // Reset success message after 5 seconds
-      setTimeout(() => setSubmitStatus("idle"), 5000);
-    } catch (error) {
-      console.error("Form submission error:", error);
+      // Brief client-side duplicate submit cooldown
+      setCooldownActive(true);
+      window.setTimeout(() => setCooldownActive(false), 15000);
+    } catch {
       setSubmitStatus("error");
+      setStatusMessage(
+        `Unable to reach the server. Please check your connection or email us directly at ${COMPANY_INFO.email}.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -57,80 +124,98 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero Section */}
-      <Section className="pt-32 pb-20 lg:pt-40 lg:pb-32" background="default">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-            Let's Build Something <span className="gradient-text">Amazing</span>
+      <Section className="pt-20 pb-14 lg:pt-24 lg:pb-16" background="default">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="section-pill mb-5">Contact</div>
+          <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold mb-5 text-white tracking-tight">
+            Start a <span className="gradient-text">Project Inquiry</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[var(--foreground-muted)]">
-            Have a project in mind? We'd love to hear from you. Send us a message
-            and we'll respond as soon as possible.
+          <p className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed">
+            Share what you want to build—whether it is a business website,
+            landing page, custom web app, API integration, or ongoing
+            maintenance.
           </p>
         </div>
       </Section>
 
       {/* Contact Form & Info */}
       <Section background="elevated">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Contact Information */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-4 space-y-5">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] mb-6">
+              <h2 className="text-2xl font-bold text-white mb-3">
                 Get in Touch
               </h2>
-              <p className="text-[var(--foreground-muted)] mb-8">
-                Whether you have a question, a project idea, or just want to say hello,
-                we're here to help.
+              <p className="text-[14.5px] text-[#A1A1B5] leading-relaxed">
+                Send a short note about your goals, timeline, and required
+                features. No obligation or sales pressure.
               </p>
             </div>
 
-            {/* Contact Details */}
-            <Card className="p-6 space-y-6">
+            <div className="glass-card rounded-xl p-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--accent-purple-light)] to-[var(--accent-purple-dark)] flex items-center justify-center flex-shrink-0">
-                  <Mail size={20} className="text-white" aria-hidden="true" />
+                <div className="icon-tile w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                  <Mail size={19} className="text-white" aria-hidden="true" />
                 </div>
-                <div>
-                  <h3 className="font-semibold text-[var(--foreground)] mb-1">Email</h3>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-white mb-1">Direct Email</h3>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-[var(--foreground-muted)] hover:text-[var(--accent-purple)] transition-colors"
+                    className="text-[14px] text-[#D8B4FE] hover:text-white transition-colors break-all"
                   >
                     {COMPANY_INFO.email}
                   </a>
-                  <p className="text-sm text-[var(--foreground-muted)] mt-2">
-                    We typically respond within 24 hours
+                  <p className="text-[12.5px] text-[#9E9EB5] mt-2 leading-relaxed">
+                    Best option for sending briefs, attachments, or urgent
+                    questions.
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
 
-            {/* Business Hours */}
-            <Card className="p-6">
-              <h3 className="font-semibold text-[var(--foreground)] mb-4">Response Time</h3>
-              <div className="space-y-3 text-sm text-[var(--foreground-muted)]">
-                <p>
-                  We review all inquiries promptly and typically respond within 1-2 business days.
-                </p>
-                <p>
-                  For urgent matters, please mention it in your message and we'll prioritize your request.
-                </p>
+            <div className="glass-card rounded-xl p-6 space-y-3">
+              <div className="flex items-center gap-2 text-white font-semibold text-[15px]">
+                <ShieldCheck size={17} className="text-[#C084FC]" aria-hidden="true" />
+                <h3>Privacy &amp; Data Use</h3>
               </div>
-            </Card>
+              <p className="text-[13px] text-[#9E9EB5] leading-relaxed">
+                Details submitted through this form are used solely to review
+                and reply to your project inquiry. We do not sell your contact
+                information or add you to marketing lists. See our{" "}
+                <Link href="/privacy" className="text-[#C084FC] hover:underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <Card className="p-6 sm:p-8">
-              <h2 className="text-2xl font-bold text-[var(--foreground)] mb-6">
-                Send us a Message
+          <div className="lg:col-span-8">
+            <div className="glass-card rounded-2xl p-6 sm:p-8">
+              <h2 className="text-2xl font-bold text-white mb-6">
+                Send a Message
               </h2>
 
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                {/* Honeypot anti-spam field */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("website")}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <Input
                     label="Name"
-                    placeholder="Your name"
+                    placeholder="Your full name"
+                    autoComplete="name"
                     {...register("name")}
                     error={errors.name?.message}
                     disabled={isSubmitting}
@@ -139,7 +224,8 @@ export default function ContactPage() {
                   <Input
                     label="Email"
                     type="email"
-                    placeholder="mail@example.com"
+                    placeholder="you@company.com"
+                    autoComplete="email"
                     {...register("email")}
                     error={errors.email?.message}
                     disabled={isSubmitting}
@@ -149,15 +235,16 @@ export default function ContactPage() {
 
                 <Input
                   label="Company (Optional)"
-                  placeholder="Your Company Name"
+                  placeholder="Your company or project name"
+                  autoComplete="organization"
                   {...register("company")}
                   error={errors.company?.message}
                   disabled={isSubmitting}
                 />
 
                 <Textarea
-                  label="Message"
-                  placeholder="Tell us about your project..."
+                  label="Project Details"
+                  placeholder="Tell us about what you want to build, key features, and your target timeline..."
                   rows={6}
                   {...register("message")}
                   error={errors.message?.message}
@@ -167,43 +254,78 @@ export default function ContactPage() {
 
                 {/* Success Message */}
                 {submitStatus === "success" && (
-                  <div className="flex items-center gap-3 p-4 rounded-lg bg-[var(--success)]/10 border border-[var(--success)]/20">
-                    <CheckCircle2 size={20} className="text-[var(--success)] flex-shrink-0" aria-hidden="true" />
-                    <p className="text-sm text-[var(--success)]">
-                      Thank you for your message! We'll get back to you soon.
+                  <div
+                    role="status"
+                    className="flex items-start gap-3 p-4 rounded-lg bg-emerald-500/10 border border-emerald-400/30"
+                  >
+                    <CheckCircle2
+                      size={19}
+                      className="text-emerald-400 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm text-emerald-200 leading-relaxed">
+                      {statusMessage}
                     </p>
                   </div>
                 )}
 
                 {/* Error Message */}
                 {submitStatus === "error" && (
-                  <div className="flex items-center gap-3 p-4 rounded-lg bg-[var(--error)]/10 border border-[var(--error)]/20">
-                    <p className="text-sm text-[var(--error)]">
-                      Something went wrong. Please try again or email us directly.
-                    </p>
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 p-4 rounded-lg bg-red-500/10 border border-red-400/30"
+                  >
+                    <AlertCircle
+                      size={19}
+                      className="text-red-400 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div className="text-sm text-red-200 leading-relaxed">
+                      <p>{statusMessage}</p>
+                      <a
+                        href={`mailto:${COMPANY_INFO.email}`}
+                        className="inline-block mt-1.5 font-medium underline hover:text-white"
+                      >
+                        Email {COMPANY_INFO.email} directly
+                      </a>
+                    </div>
                   </div>
                 )}
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={20} className="mr-2 animate-spin" aria-hidden="true" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={20} className="mr-2" aria-hidden="true" />
-                      Send Message
-                    </>
-                  )}
-                </Button>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="btn-purple rounded-lg w-full sm:w-auto"
+                    disabled={isSubmitting || cooldownActive}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={18} className="mr-2 animate-spin" aria-hidden="true" />
+                        Sending...
+                      </>
+                    ) : cooldownActive ? (
+                      <>
+                        <CheckCircle2 size={18} className="mr-2" aria-hidden="true" />
+                        Message Sent
+                      </>
+                    ) : (
+                      <>
+                        <Send size={17} className="mr-2" aria-hidden="true" />
+                        Send Inquiry
+                      </>
+                    )}
+                  </Button>
+                  <p className="text-[12px] text-[#8E8EA6]">
+                    By submitting, you agree to our{" "}
+                    <Link href="/privacy" className="text-[#C084FC] hover:underline">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
               </form>
-            </Card>
+            </div>
           </div>
         </div>
       </Section>
@@ -211,42 +333,47 @@ export default function ContactPage() {
       {/* FAQ Section */}
       <Section background="default">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              Frequently Asked <span className="gradient-text">Questions</span>
+          <div className="text-center mb-10">
+            <div className="section-pill mb-4">FAQ</div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+              Common <span className="gradient-text">Questions</span>
             </h2>
-            <p className="text-lg text-[var(--foreground-muted)]">
-              Quick answers to common questions
+            <p className="text-[15px] text-[#A1A1B5]">
+              Straightforward answers before you reach out.
             </p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                question: "What is your typical project timeline?",
-                answer: "Project timelines vary based on scope and complexity. A typical website project takes 4-8 weeks, while more complex applications may take 3-6 months. We'll provide a detailed timeline during our initial consultation.",
+                question: "What types of projects do you focus on?",
+                answer:
+                  "We focus on business websites, landing pages, custom web applications (such as Next.js + FastAPI + MongoDB apps), API and payment integrations, and ongoing website maintenance.",
               },
               {
-                question: "Do you offer ongoing support and maintenance?",
-                answer: "Yes! We provide comprehensive support and maintenance packages to ensure your digital solutions continue to perform optimally. This includes updates, security patches, and technical support.",
+                question: "How do timelines and pricing work?",
+                answer:
+                  "Timelines and estimates depend on your scope, features, and integrations. After reviewing your inquiry, we outline realistic deliverables and milestones before work starts.",
               },
               {
-                question: "What is your pricing structure?",
-                answer: "Our pricing is project-based and depends on the scope, complexity, and requirements. We provide detailed quotes after understanding your needs. Contact us for a free consultation and estimate.",
+                question: "Do you offer ongoing maintenance after launch?",
+                answer:
+                  "Yes. We can provide ongoing website maintenance for content updates, bug fixes, dependency upkeep, and technical improvements.",
               },
               {
-                question: "Can you work with our existing team?",
-                answer: "Absolutely! We're experienced in collaborating with in-house teams, other agencies, and stakeholders. We adapt our workflow to integrate seamlessly with your existing processes.",
+                question: "What happens after I submit the form?",
+                answer:
+                  "Your inquiry is validated on the server and forwarded to our monitored contact inbox when email delivery is configured. If online email delivery is unavailable, you can always email us directly.",
               },
-            ].map((faq, index) => (
-              <Card key={index} className="p-6">
-                <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+            ].map((faq) => (
+              <div key={faq.question} className="glass-card rounded-xl p-6">
+                <h3 className="text-[16.5px] font-semibold text-white mb-2">
                   {faq.question}
                 </h3>
-                <p className="text-[var(--foreground-muted)]">
+                <p className="text-[14px] text-[#A1A1B5] leading-relaxed">
                   {faq.answer}
                 </p>
-              </Card>
+              </div>
             ))}
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar, Footer } from "@/components/layout";
+import { SITE_URL } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,38 +11,43 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NEXA DIGITAL - Digital Experiences That Drive Growth",
-    template: "%s | NEXA DIGITAL"
+    default: "NEXA DIGITAL — Focused Digital Development Studio",
+    template: "%s | NEXA DIGITAL",
   },
-  description: "Premium digital agency specializing in web development, UI/UX design, mobile apps, and digital strategy. Transform your business with cutting-edge digital solutions.",
-  keywords: ["digital agency", "web development", "mobile apps", "UI/UX design", "digital strategy", "e-commerce", "cloud solutions"],
+  description:
+    "Focused digital development studio building business websites, landing pages, custom web applications, API & payment integrations, and ongoing website maintenance.",
+  keywords: [
+    "digital development studio",
+    "business website development",
+    "landing page development",
+    "custom web applications",
+    "API integration",
+    "payment integration",
+    "website maintenance",
+    "Next.js development",
+  ],
   authors: [{ name: "NEXA DIGITAL" }],
   creator: "NEXA DIGITAL",
   publisher: "NEXA DIGITAL",
-  metadataBase: new URL("https://nexadigital.com"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://nexadigital.com",
+    url: SITE_URL,
     siteName: "NEXA DIGITAL",
-    title: "NEXA DIGITAL - Digital Experiences That Drive Growth",
-    description: "Premium digital agency specializing in web development, UI/UX design, mobile apps, and digital strategy.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "NEXA DIGITAL"
-      }
-    ]
+    title: "NEXA DIGITAL — Focused Digital Development Studio",
+    description:
+      "Business websites, landing pages, custom web applications, API & payment integrations, and ongoing maintenance.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXA DIGITAL - Digital Experiences That Drive Growth",
-    description: "Premium digital agency specializing in web development, UI/UX design, mobile apps, and digital strategy.",
-    images: ["/og-image.jpg"],
-    creator: "@nexadigital"
+    title: "NEXA DIGITAL — Focused Digital Development Studio",
+    description:
+      "Business websites, landing pages, custom web applications, API & payment integrations, and ongoing maintenance.",
   },
   robots: {
     index: true,
@@ -65,9 +71,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
       <body className={`${inter.className} antialiased min-h-screen flex flex-col`}>
         <Navbar />
-        <main className="flex-1">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

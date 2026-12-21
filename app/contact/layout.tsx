@@ -1,11 +1,15 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with NEXA DIGITAL. We're here to answer your questions and discuss your next digital project. Email, phone, or send us a message.",
+  title: "Contact",
+  description:
+    "Contact NEXA DIGITAL about business websites, landing pages, custom web applications, API integrations, or website maintenance.",
+  alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Us | NEXA DIGITAL",
-    description: "Get in touch with NEXA DIGITAL. We're here to answer your questions and discuss your next digital project.",
+    title: "Contact | NEXA DIGITAL",
+    description:
+      "Send a project inquiry to NEXA DIGITAL for websites, landing pages, custom web apps, integrations, or maintenance.",
+    url: "/contact",
   },
 };
 
